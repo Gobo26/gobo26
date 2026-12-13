@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cançoner · Partitures de Joan Martínez (JRLP)</title>
-<meta name="description" content="Havaneres, boleros, valsos, rumbes i nadales de Joan Martínez (JRLP), registrades a l'SGAE. Partitures a una i dues veus de descàrrega gratuïta per a grups d'havaneres, corals i escoles.">
+<title>Cançoner · Cançons i espectacles de Joan Martínez (JRLP)</title>
+<meta name="description" content="Havaneres, boleros, valsos, rumbes i nadales de Joan Martínez (JRLP), registrades a l'SGAE, i els espectacles musicals que ha escrit per al Duo Suay. Partitures a una i dues veus de descàrrega gratuïta per a grups d'havaneres, corals i escoles.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1c2b3d">
 <meta property="og:title" content="Cançoner de Joan Martínez (JRLP)">
@@ -105,6 +105,20 @@ section{padding:46px 0 0}
 .caixa ul{margin:0 0 4px;padding-left:20px}
 .caixa li{margin-bottom:4px}
 .peu-pagina{padding-bottom:46px}
+.drecera{display:flex;gap:8px 22px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none;font-size:1rem}
+.drecera a{color:var(--or);text-decoration:none;border-bottom:1px solid rgba(207,159,88,.45)}
+.intro-esp{max-width:820px;margin:0 0 20px;color:var(--tinta2);font-size:1.08rem}
+.espectacles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.esp{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(28,43,61,.08)}
+.esp img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.esp .cos{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.esp h3{font-size:1.45rem}
+.esp p{margin:0;font-size:.97rem}
+.esp .credits{font-size:.9rem;color:var(--tinta2);border-top:1px solid var(--paper2);padding-top:8px;margin-top:2px}
+.esp .credits b{color:var(--tinta);font-weight:500}
+.nota-esp{margin:18px 0 0;padding:14px 18px;border-left:3px solid var(--or);background:#fff;border-radius:0 8px 8px 0;color:var(--tinta2)}
+@media (max-width:1000px){.espectacles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.espectacles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px}.esp{flex:0 0 80%;scroll-snap-align:start}}
 
 @media (max-width:900px){
   .hero{padding:30px 0 80px}
@@ -128,6 +142,7 @@ section{padding:46px 0 0}
       <li><span>2</span>Canta-la i fes-la teva</li>
       <li><span>3</span>Si la cantes en públic, que l'organitzador la declari a l'SGAE</li>
     </ol>
+    <ul class="drecera"><li><a href="#obres">Partitures</a></li><li><a href="#espectacles">Espectacles i dramatúrgia</a></li><li><a href="#digueu">Contacte</a></li></ul>
   </div>
   <svg class="veus veus-hero" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="veu veu-1" d="M-10 92 C 140 40, 260 128, 420 86 S 700 22, 860 70 S 1140 130, 1300 74 S 1420 46, 1450 58"/><path class="veu veu-2" d="M-10 104 C 160 66, 280 132, 440 102 S 720 52, 880 90 S 1150 138, 1310 96 S 1420 74, 1450 82"/></svg>
 </header>
@@ -163,6 +178,56 @@ section{padding:46px 0 0}
     </div>
     <div class="obres" id="llista"></div>
     <p class="aviat"><b>Aviat:</b> Paraules sense dir (bolero), Olor de gessamí (balada) i Saba nova.</p>
+  </div>
+</section>
+
+<section id="espectacles" aria-labelledby="t-esp">
+  <div class="wrap">
+    <div class="titol-sec"><h2 id="t-esp">Espectacles i dramatúrgia</h2></div>
+    <p class="intro-esp">També escric la dramatúrgia i les cançons dels espectacles musicals del <b>Duo Suay</b> (Rosa Sanahuja i Eli Muñoz): històries de gent d'ofici explicades a dues veus, on cada cançó neix d'un record, d'un llibre o d'uns papers trobats.</p>
+    <div class="espectacles">
+      <article class="esp">
+        <img src="img/esp-taverna.jpg" alt="Cartell de La Taverna de la Lola" width="600" height="600" loading="lazy">
+        <div class="cos">
+          <span class="genere">Havaneres i cançons de mar · 60 min</span>
+          <h3>La Taverna de la Lola</h3>
+          <p>Històries de pescadors, faroners, mariners i dones que esperaven al port, en una taverna marinera.</p>
+          <p class="credits">Creat amb <b>Rosa Sanahuja</b> i <b>Eli Muñoz</b> · Dramatúrgia i cançons pròpies: <b>Joan Martínez</b> · Obra escènica registrada a l'SGAE</p>
+          <div class="botons"><a class="btn btn-buit" href="https://duosuay.com/taverna/" target="_blank" rel="noopener">Veure l'espectacle →</a></div>
+        </div>
+      </article>
+      <article class="esp">
+        <img src="img/esp-nadal.jpg" alt="Cartell d'El Nadal [manual d'ús]" width="600" height="600" loading="lazy">
+        <div class="cos">
+          <span class="genere">Nadal · tots els públics · 45 min</span>
+          <h3>El Nadal [manual d'ús]</h3>
+          <p>Un espectacle dramatitzat i participatiu on el protagonista és el públic, que canta les nadales llegint-les a la pantalla.</p>
+          <p class="credits">Dramatúrgia: <b>Joan Martínez</b> · Cançons pròpies: <b>Llums de Nadal</b> i <b>Tió de Nadal</b></p>
+          <div class="botons"><a class="btn btn-buit" href="https://duosuay.com/nadal/" target="_blank" rel="noopener">Veure l'espectacle →</a></div>
+        </div>
+      </article>
+      <article class="esp">
+        <img src="img/esp-mantell.jpg" alt="Il·lustració de Sota el mantell estelat" width="600" height="600" loading="lazy">
+        <div class="cos">
+          <span class="genere">Per a fires medievals · 40 min</span>
+          <h3>Sota el mantell estelat</h3>
+          <p>Dues trobairitz arriben a la fira amb una arqueta i cinc pergamins lligats amb cintes de colors. Al final, se sap qui els va escriure.</p>
+          <p class="credits">Dramatúrgia i 5 cançons pròpies: <b>Joan Martínez</b></p>
+          <div class="botons"><a class="btn btn-buit" href="https://duosuay.com/contractacio/?esp=mantell" target="_blank" rel="noopener">Demaneu informació →</a></div>
+        </div>
+      </article>
+      <article class="esp">
+        <img src="img/esp-celler.jpg" alt="Il·lustració de Celler de vida" width="600" height="600" loading="lazy">
+        <div class="cos">
+          <span class="genere">Per a cellers i teatres · 40 min</span>
+          <h3>Celler de vida</h3>
+          <p>Acabada la verema, el poble és convidat al celler del mas. La filla i la nora de la mestressa llegeixen el discurs que va deixar escrit.</p>
+          <p class="credits">Dramatúrgia i 5 cançons pròpies: <b>Joan Martínez</b></p>
+          <div class="botons"><a class="btn btn-buit" href="https://duosuay.com/contractacio/?esp=celler" target="_blank" rel="noopener">Demaneu informació →</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="nota-esp">Els guions no es poden descarregar. Si un grup de teatre, una coral o una escola vol representar o adaptar algun d'aquests espectacles, escriviu-me a <a href="mailto:fustaventura@gmail.com">fustaventura@gmail.com</a> i en parlem.</p>
   </div>
 </section>
 
