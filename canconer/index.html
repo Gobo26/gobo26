@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cançoner · Partitures de Joan Martínez (JRLP)</title>
+<meta name="description" content="Havaneres, boleros, valsos, rumbes i nadales de Joan Martínez (JRLP), registrades a l'SGAE. Partitures a una i dues veus de descàrrega gratuïta per a grups d'havaneres, corals i escoles.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1c2b3d">
+<meta property="og:title" content="Cançoner de Joan Martínez (JRLP)">
+<meta property="og:description" content="Havaneres, boleros, rumbes i nadales. Partitures de descàrrega gratuïta per cantar-les.">
+<meta property="og:url" content="https://gobo26.github.io/gobo26/canconer/">
+<meta property="og:image" content="https://gobo26.github.io/gobo26/canconer/img/el-corn-mari.jpg">
+<link rel="icon" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--f-text:#e9e2d6;--sans:'Alegreya Sans',system-ui,sans-serif;
+  --nit:#1c2b3d;--or:#cf9f58;--or2:#a87a35;--paper:#f6f1e7;--paper2:#ede5d6;--tinta:#22201d;--tinta2:#5e564c;--mar:#1f4e79;
+  --serif:'Alegreya',Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--tinta);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.btn{font-family:var(--sans);font-weight:700;border-radius:999px}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.veus{display:block;width:100%;height:110px;pointer-events:none}
+.veus .veu{fill:none;stroke-linecap:round}
+.veus .veu-1{stroke:var(--or);stroke-width:3}
+.veus .veu-2{stroke:#f2ebe0;stroke-width:1.6;opacity:.75}
+.veus-hero{position:absolute;left:0;right:0}
+@media (prefers-reduced-motion:no-preference){
+  .veus-hero .veu{stroke-dasharray:1700;stroke-dashoffset:1700;animation:canta 2.6s cubic-bezier(.45,.05,.25,1) .3s forwards}
+  .veus-hero .veu-2{animation-delay:.75s}
+  @keyframes canta{to{stroke-dashoffset:0}}
+}
+.autor{font-size:1.05rem;color:var(--or);margin:0 0 6px;font-weight:500}
+footer.peu{background:var(--nit);color:var(--f-text);padding:0 0 22px;font-size:.98rem}
+.peu .veus{height:70px;margin-bottom:8px}
+.peu .wrap{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap}
+.peu p{margin:0}
+.peu a{color:var(--or)}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 48px);margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+
+/* capçalera */
+.hero{position:relative;background:var(--nit);color:var(--f-text);padding:40px 0 104px;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);color:#fff}
+.hero .lead{font-size:1.2rem;max-width:720px;margin:14px 0 0;color:#d9d1c4}
+.hero .lead b{color:var(--or);font-weight:500}
+.hero .veus-hero{bottom:6px}
+.passos{display:flex;gap:10px 26px;flex-wrap:wrap;list-style:none;padding:0;margin:22px 0 0;font-size:1.02rem}
+.passos li{display:flex;align-items:center;gap:9px}
+.passos span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--or);color:var(--or);font-weight:700;font-size:.9rem;flex:none}
+
+section{padding:46px 0 0}
+.titol-sec{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.titol-sec h2{font-size:clamp(1.7rem,3vw,2.2rem)}
+.titol-sec p{margin:0;color:var(--tinta2)}
+
+/* obra destacada */
+.destacada{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;background:#fff;border-radius:10px;padding:26px;box-shadow:0 18px 40px rgba(28,43,61,.10);border-top:4px solid var(--or)}
+.destacada img{width:100%;height:auto;border:1px solid var(--paper2);border-radius:4px;display:block}
+.premi{display:inline-flex;align-items:center;gap:8px;background:var(--nit);color:var(--or);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.92rem}
+.destacada h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:12px 0 6px}
+.destacada p{margin:0 0 10px;color:var(--tinta2)}
+
+/* filtres */
+.filtres{display:flex;gap:8px;flex-wrap:wrap}
+.filtres button{font:500 .98rem var(--sans);border:1.5px solid #cdbfa6;background:none;color:var(--tinta);border-radius:999px;padding:6px 15px;cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--nit);border-color:var(--nit);color:#fff}
+
+/* obres */
+.obres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.obra{background:#fff;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(28,43,61,.08)}
+.obra[hidden]{display:none}
+.obra .full{position:relative;display:block;aspect-ratio:420/250;overflow:hidden;background:#fff;border-bottom:1px solid var(--paper2)}
+.obra .full img{width:100%;height:auto;display:block}
+.obra .full::after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(transparent,#fff)}
+.obra .cos{padding:14px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.genere{font-size:.88rem;font-weight:700;color:var(--or2)}
+.obra h3{font-size:1.5rem}
+.obra .info{font-size:.95rem;color:var(--tinta2);margin:0}
+.obra .codis{font-size:.8rem;color:#8a8073;margin:0}
+.botons{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:8px 16px;font-size:.95rem;border:1.5px solid var(--nit)}
+.btn-ple{background:var(--nit);color:#fff}
+.btn-ple:hover{background:var(--mar);border-color:var(--mar)}
+.btn-buit{color:var(--nit)}
+.btn-buit:hover{background:var(--paper2)}
+.btn-or{background:var(--or);border-color:var(--or);color:var(--nit)}
+.btn-or:hover{background:#e2b878}
+
+.aviat{margin-top:18px;color:var(--tinta2);font-size:1rem}
+.aviat b{color:var(--tinta)}
+
+/* digueu-nos-ho + drets */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.caixa{border-radius:10px;padding:24px 26px}
+.caixa h2{font-size:1.7rem;margin-bottom:8px}
+.caixa p{margin:0 0 12px}
+.caixa-nit{background:var(--nit);color:var(--f-text)}
+.caixa-nit h2{color:#fff}
+.caixa-paper{background:var(--paper2)}
+.caixa ul{margin:0 0 4px;padding-left:20px}
+.caixa li{margin-bottom:4px}
+.peu-pagina{padding-bottom:46px}
+
+@media (max-width:900px){
+  .hero{padding:30px 0 80px}
+  section{padding-top:35px}
+  .destacada{grid-template-columns:1fr;gap:18px;padding:18px}
+  .dos{grid-template-columns:1fr}
+  .wrap{width:calc(100% - 32px)}
+}
+</style>
+<link rel="canonical" href="https://gobo26.github.io/gobo26/canconer/">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="autor">Joan Martínez (JRLP)</p>
+    <h1>Cançoner</h1>
+    <p class="lead">Havaneres, boleros, valsos, rumbes i nadales amb música i lletra de <b>Joan Martínez (JRLP)</b>, cantades pel grup d'havaneres Sons del Mar i pel Duo Suay. Partitures a una i dues veus, <b>de descàrrega gratuïta</b>, per a grups d'havaneres, corals, escoles i tothom qui les vulgui cantar.</p>
+    <ol class="passos">
+      <li><span>1</span>Descarrega-la</li>
+      <li><span>2</span>Canta-la i fes-la teva</li>
+      <li><span>3</span>Si la cantes en públic, que l'organitzador la declari a l'SGAE</li>
+    </ol>
+  </div>
+  <svg class="veus veus-hero" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="veu veu-1" d="M-10 92 C 140 40, 260 128, 420 86 S 700 22, 860 70 S 1140 130, 1300 74 S 1420 46, 1450 58"/><path class="veu veu-2" d="M-10 104 C 160 66, 280 132, 440 102 S 720 52, 880 90 S 1150 138, 1310 96 S 1420 74, 1450 82"/></svg>
+</header>
+
+<main>
+<section aria-labelledby="t-destacada">
+  <div class="wrap">
+    <article class="destacada">
+      <a href="partitures/el-corn-mari.pdf" download><img src="img/el-corn-mari.jpg" alt="Primera pàgina de la partitura d'El corn marí" width="420" height="311"></a>
+      <div>
+        <span class="premi">🏆 Accèssit · Sant Pol de Mar 2021</span>
+        <h2 id="t-destacada">El corn marí</h2>
+        <p>Accèssit al 13è Concurs de Composició d'Havaneres de Catalunya «Josep Bastons» – Vila de Sant Pol de Mar (Festival d'Havaneres de Firamar, 2021). Durant anys l'ha cantada el grup d'havaneres Sons del Mar.</p>
+        <p class="info">Veu i acordió, amb acords · Per a grups d'havaneres i corals</p>
+        <p class="codis">Codi SGAE 21511900 · ISWC T3073619786</p>
+        <div class="botons"><a class="btn btn-or" href="partitures/el-corn-mari.pdf" download>⬇ Descarrega la partitura (PDF)</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="obres" aria-labelledby="t-obres">
+  <div class="wrap">
+    <div class="titol-sec">
+      <h2 id="t-obres">Totes les cançons</h2>
+      <div class="filtres" role="group" aria-label="Filtra per tipus">
+        <button type="button" data-f="totes" aria-pressed="true">Totes</button>
+        <button type="button" data-f="havanera" aria-pressed="false">Havaneres</button>
+        <button type="button" data-f="bolero" aria-pressed="false">Boleros i valsos</button>
+        <button type="button" data-f="rumba" aria-pressed="false">Rumbes</button>
+        <button type="button" data-f="nadal" aria-pressed="false">Nadales</button>
+      </div>
+    </div>
+    <div class="obres" id="llista"></div>
+    <p class="aviat"><b>Aviat:</b> Paraules sense dir (bolero), Olor de gessamí (balada) i Saba nova.</p>
+  </div>
+</section>
+
+<section class="peu-pagina" aria-label="Com fer-les servir">
+  <div class="wrap dos">
+    <div class="caixa caixa-nit" id="digueu">
+      <h2>La canteu? Digueu-nos-ho</h2>
+      <p>Ens fa molta il·lusió saber on sonen aquestes cançons. Si un grup, una coral o una escola en canta alguna, expliqueu-nos-ho: us posarem a la llista de qui les canta.</p>
+      <a class="btn btn-or" href="mailto:fustaventura@gmail.com?subject=Cantem%20una%20can%C3%A7%C3%B3%20del%20Can%C3%A7oner&amp;body=Hola%20Joan%2C%0A%0ASom%3A%20%0ACan%C3%A7%C3%B3%3A%20%0AOn%20i%20quan%20la%20cantarem%3A%20%0A">✉ Escriu-nos</a>
+    </div>
+    <div class="caixa caixa-paper">
+      <h2>Drets d'autor</h2>
+      <ul>
+        <li>Totes les obres són de Juan Martínez Díaz (JRLP) i estan registrades a l'<b>SGAE</b>. Tots els drets reservats.</li>
+        <li>Les pots descarregar, imprimir i fer servir per assajar, a classe o per a ús personal.</li>
+        <li>Si les canteu en públic, l'organitzador ha de declarar l'actuació a l'SGAE, com amb qualsevol altra cançó. Indiqueu-hi el títol i el codi SGAE que surt a la partitura.</li>
+        <li>No es poden modificar, vendre ni penjar en altres webs. Per a arranjaments, gravacions o altres usos: <a href="mailto:fustaventura@gmail.com">fustaventura@gmail.com</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="peu">
+  <svg class="veus" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path class="veu veu-1" d="M-10 92 C 140 40, 260 128, 420 86 S 700 22, 860 70 S 1140 130, 1300 74 S 1420 46, 1450 58"/><path class="veu veu-2" d="M-10 104 C 160 66, 280 132, 440 102 S 720 52, 880 90 S 1150 138, 1310 96 S 1420 74, 1450 82"/></svg>
+  <div class="wrap"><p>Cançoner de Joan Martínez (JRLP)</p><p>© 2026 Juan Martínez Díaz. Obres registrades a l'SGAE. Tots els drets reservats.</p></div>
+</footer>
+
+<script>
+var OBRES = [
+  {f:'havanera', g:'Havanera', t:'El corn marí', s:'el-corn-mari', v:'Veu i acordió, amb acords', a:"Grups d'havaneres i corals", c:'21511900', i:'T3073619786', nota:'🏆 Accèssit al Concurs «Josep Bastons» 2021.'},
+  {f:'havanera', g:'Havanera', t:"De tu m'enyoro", s:'de-tu-m-enyoro', v:'Una veu amb acords', a:"Grups d'havaneres i corals", c:'33932874', i:'T3425355922', nota:'Presentada a concurs el 2023.'},
+  {f:'havanera', g:'Havanera', t:'Agafa fort el timó', s:'agafa-fort-el-timo', v:'Dues veus', a:"Grups d'havaneres i corals", c:'33262719', i:'T3408173019', so:'https://soundcloud.com/duosuay/agafa'},
+  {f:'bolero', g:'Vals', t:'Vela blanca', s:'vela-blanca', v:'Dues veus', a:"Grups d'havaneres i corals", c:'33262725', i:'T3408173246', so:'https://soundcloud.com/duosuay/vela'},
+  {f:'bolero', g:'Bolero', t:'El vers final', s:'el-vers-final', v:'Dues veus', a:"Grups d'havaneres i corals", c:'33262734', i:'T3408173473'},
+  {f:'rumba', g:'Rumba', t:'Sento amb tu', s:'sento-amb-tu', v:'Una i dues veus', a:'Grups i corals', c:'33932822', i:'T3425355397', so:'https://soundcloud.com/duosuay/sento-amb-tu'},
+  {f:'rumba', g:'Rumba', t:"Dona'm llum", s:'dona-m-llum', v:'Dues veus', a:'Grups i corals', c:'33932857', i:'T3425355751', so:'https://soundcloud.com/duosuay/donam-llum'},
+  {f:'rumba', g:'Rumba', t:'La Tona i el gat de mar', s:'la-tona-i-el-gat-de-mar', v:'Dues veus', a:'Grups, corals i escoles', c:'33932846', i:'T3425355637'},
+  {f:'nadal', g:'Nadala', t:'Llums de Nadal', s:'llums-de-nadal', v:'Dues veus', a:'Escoles i corals', c:'34792231', i:'T3463187062', so:'https://www.youtube.com/watch?v=RwK7o7uyD2Q', soTxt:'▶ Videoclip'},
+  {f:'nadal', g:'Nadala', t:'Tió de Nadal', s:'tio-de-nadal', v:'Dues veus', a:'Escoles i corals', c:'34792336', i:'T3463187675'}
+];
+var esc = function(x){ var d=document.createElement('div'); d.textContent=x; return d.innerHTML; };
+document.getElementById('llista').innerHTML = OBRES.map(function(o){
+  var pdf = 'partitures/'+o.s+'.pdf';
+  return '<article class="obra" data-f="'+o.f+'">'+
+    '<a class="full" href="'+pdf+'" download aria-label="Descarrega '+esc(o.t)+'"><img src="img/'+o.s+'.jpg" alt="" width="420" height="311" loading="lazy"></a>'+
+    '<div class="cos"><span class="genere">'+o.g+'</span><h3>'+esc(o.t)+'</h3>'+
+    '<p class="info">'+o.v+' · '+esc(o.a)+(o.nota?'<br>'+o.nota:'')+'</p>'+
+    '<p class="codis">Codi SGAE '+o.c+' · ISWC '+o.i+'</p>'+
+    '<div class="botons"><a class="btn btn-ple" href="'+pdf+'" download>⬇ Partitura</a>'+
+    (o.so?'<a class="btn btn-buit" href="'+o.so+'" target="_blank" rel="noopener">'+(o.soTxt||'♪ Escolta-la')+'</a>':'')+
+    '</div></div></article>';
+}).join('');
+
+document.querySelectorAll('.filtres button').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.filtres button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); });
+    var f = b.dataset.f;
+    document.querySelectorAll('.obra').forEach(function(o){ o.hidden = !(f==='totes' || o.dataset.f===f); });
+  };
+});
+
+// Compta les descàrregues de cada partitura a GoatCounter
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a[download]'); if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  window.goatcounter.count({path: 'canconer/baixada/' + a.getAttribute('href').split('/').pop(), title: 'Descàrrega partitura', event: true});
+});
+</script>
+<script data-goatcounter="https://gobo26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
