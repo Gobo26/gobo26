@@ -137,3 +137,29 @@ body{font-size:17px}
 .eyebrow{font-size:.8125rem}
 .file-label{font-size:.75rem}
 .footer p{max-width:none}
+/* ===== Proporció 14-12-2026: títols més continguts perquè lliguin amb el text ===== */
+h1{font-size:clamp(3.4rem,5.2vw,4.8rem);line-height:1}
+.section-heading h2,.listening h2,.featured h2,.contact h2{font-size:2.8rem}
+.about h2{font-size:2.6rem}
+.signature{font-size:2rem}
+.large-text{font-size:1.9rem}
+.song-title h3{font-size:1.5rem}
+.recording h3{font-size:1.45rem}
+.show h3{font-size:1.6rem}
+.show-num{font-size:1.9rem}
+.about-copy .about-quote p{font-size:1.35rem}
+.art-bottom{font-size:1.25rem}
+.player-top h2{font-size:2rem}
+.hero-art{height:500px}
+@media(max-width:1100px){.hero-art{height:460px}}
+@media(max-width:760px){
+ h1{font-size:clamp(2.9rem,12vw,3.8rem)}
+ .section-heading h2,.listening h2,.featured h2,.contact h2,.about h2{font-size:2.3rem}
+ .song-title h3{font-size:1.4rem}
+ .show h3{font-size:1.5rem}
+ .hero-art{height:420px}
+}
+.score-front{height:320px;top:58px}.score-back{height:300px;top:66px}
+.button{font-size:1rem}
+@media(max-width:1100px){.score-front{height:290px}.score-back{height:270px}}
+@media(max-width:760px){.score-front{height:250px;top:56px}.score-back{height:235px;top:62px}}
