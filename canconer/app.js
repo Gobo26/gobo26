@@ -3,12 +3,12 @@ const root = 'https://gobo26.github.io/gobo26/canconer/';
 const songs = [
   {title:'El corn marí',slug:'el-corn-mari',genre:'Havanera',filter:'havanera',voices:'Veu i acordió, amb acords',audience:'Grups d’havaneres i corals',sgae:'21511900',iswc:'T3073619786',award:'Accèssit · Concurs Josep Bastons 2021'},
   {title:'De tu m’enyoro',slug:'de-tu-m-enyoro',genre:'Havanera',filter:'havanera',voices:'Una veu amb acords',audience:'Grups d’havaneres i corals',sgae:'33932874',iswc:'T3425355922',note:'Presentada a concurs el 2023.'},
-  {title:'Agafa fort el timó',slug:'agafa-fort-el-timo',genre:'Havanera',filter:'havanera',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262719',iswc:'T3408173019',audio:'https://soundcloud.com/duosuay/agafa'},
-  {title:'Vela blanca',slug:'vela-blanca',genre:'Vals',filter:'bolero-vals',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262725',iswc:'T3408173246',audio:'https://soundcloud.com/duosuay/vela'},
-  {title:'El vers final',slug:'el-vers-final',genre:'Bolero',filter:'bolero-vals',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262734',iswc:'T3408173473'},
+  {title:'Agafa fort el timó',slug:'agafa-fort-el-timo',genre:'Havanera',filter:'havanera',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262719',iswc:'T3408173019',audio:'https://soundcloud.com/duosuay/agafa_fort_el_timo'},
+  {title:'Vela blanca',slug:'vela-blanca',genre:'Vals',filter:'bolero-vals',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262725',iswc:'T3408173246',audio:'https://soundcloud.com/duosuay/vela_blanca'},
+  {title:'El vers final',slug:'el-vers-final',genre:'Bolero',filter:'bolero-vals',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262734',iswc:'T3408173473',audio:'https://soundcloud.com/duosuay/el-vers-final'},
   {title:'Sento amb tu',slug:'sento-amb-tu',genre:'Rumba',filter:'rumba',voices:'Una i dues veus',audience:'Grups i corals',sgae:'33932822',iswc:'T3425355397',audio:'https://soundcloud.com/duosuay/sento-amb-tu'},
   {title:'Dona’m llum',slug:'dona-m-llum',genre:'Rumba',filter:'rumba',voices:'Dues veus',audience:'Grups i corals',sgae:'33932857',iswc:'T3425355751',audio:'https://soundcloud.com/duosuay/donam-llum'},
-  {title:'La Tona i el gat de mar',slug:'la-tona-i-el-gat-de-mar',genre:'Rumba',filter:'rumba',voices:'Dues veus',audience:'Grups, corals i escoles',sgae:'33932846',iswc:'T3425355637'},
+  {title:'La Tona i el gat de mar',slug:'la-tona-i-el-gat-de-mar',genre:'Rumba',filter:'rumba',voices:'Dues veus',audience:'Grups, corals i escoles',sgae:'33932846',iswc:'T3425355637',audio:'https://soundcloud.com/duosuay/la-tona-i-el-gat-de-mar'},
   {title:'Llums de Nadal',slug:'llums-de-nadal',genre:'Nadala',filter:'nadala',voices:'Dues veus',audience:'Escoles i corals',sgae:'34792231',iswc:'T3463187062',audio:'https://www.youtube.com/watch?v=RwK7o7uyD2Q',video:true},
   {title:'Tió de Nadal',slug:'tio-de-nadal',genre:'Nadala',filter:'nadala',voices:'Dues veus',audience:'Escoles i corals',sgae:'34792336',iswc:'T3463187675'}
 ];
