@@ -73,3 +73,24 @@
 .about-copy .about-quote p{font-family:var(--serif);font-size:1.6rem;line-height:1.3;color:var(--ink)}
 @media(max-width:760px){.about-copy .about-quote p{font-size:1.4rem}}
 .listen-intro p.quiet a{text-decoration:underline;text-underline-offset:3px}.listen-intro p.quiet a:hover{color:var(--green)}
+/* ===== Compactació vertical 14-12-2026: menys interlineat i menys aire entre blocs ===== */
+body{line-height:1.5}
+.hero-description,.about-copy p,.about-copy>p:not(.large-text),.contact-layout>div>p,.show p.description,.featured p.award{line-height:1.55}
+.show .show-credit{line-height:1.5}
+.section{padding-block:72px}
+.hero{padding-block:56px 48px}
+.listening,.about{padding-block:64px 24px}
+.contact{padding-top:48px}
+.section-heading{margin-bottom:28px}
+.song{padding-block:14px}
+.song details{margin-top:2px}
+.song summary{padding-block:2px}
+.song-detail{padding-top:10px}
+.recording{padding:11px 0}
+.about-copy p+p{margin-top:10px}
+@media(max-width:760px){
+ .section{padding-block:48px}
+ .hero{padding-block:36px 32px}
+ .listening,.about,.contact{padding-block:44px 16px}
+ .song{padding-block:12px}
+}
