@@ -94,5 +94,6 @@ Quan es facin canvis significatius al projecte (nova app, canvi d'arquitectura, 
 
 ## Notes importants
 
+- `google34a7c7648ebac112.html` (arrel) és la verificació de Google Search Console de la propietat `https://gobo26.github.io/gobo26/` (14-12-2026). **No esborrar-lo**: si desapareix, Google perd la verificació.
 - El disc USB genera fitxers `._*` de macOS. Estan ignorats via `.gitignore`. Els errors `non-monotonic index` que apareixen amb `git push` són advertències innocues d'aquest disc i no afecten el resultat.
 - No hi ha servidor local ni sistema de build. Les apps s'obren directament al navegador com a fitxers locals per fer proves, o a través de GitHub Pages en producció.
