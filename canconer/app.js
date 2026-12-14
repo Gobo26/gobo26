@@ -1,51 +1,87 @@
 'use strict';
-const root = 'https://gobo26.github.io/gobo26/canconer/';
-const songs = [
-  {title:'El corn marí',slug:'el-corn-mari',genre:'Havanera',filter:'havanera',voices:'Veu i acordió, amb acords',audience:'Grups d’havaneres i corals',sgae:'21511900',iswc:'T3073619786',award:'Accèssit · Concurs Josep Bastons 2021'},
-  {title:'De tu m’enyoro',slug:'de-tu-m-enyoro',genre:'Havanera',filter:'havanera',voices:'Una veu amb acords',audience:'Grups d’havaneres i corals',sgae:'33932874',iswc:'T3425355922',note:'Presentada a concurs el 2023.'},
-  {title:'Agafa fort el timó',slug:'agafa-fort-el-timo',genre:'Havanera',filter:'havanera',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262719',iswc:'T3408173019',audio:'https://soundcloud.com/duosuay/agafa_fort_el_timo'},
-  {title:'Vela blanca',slug:'vela-blanca',genre:'Vals',filter:'bolero-vals',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262725',iswc:'T3408173246',audio:'https://soundcloud.com/duosuay/vela_blanca'},
-  {title:'El vers final',slug:'el-vers-final',genre:'Bolero',filter:'bolero-vals',voices:'Dues veus',audience:'Grups d’havaneres i corals',sgae:'33262734',iswc:'T3408173473',audio:'https://soundcloud.com/duosuay/el-vers-final'},
-  {title:'Sento amb tu',slug:'sento-amb-tu',genre:'Rumba',filter:'rumba',voices:'Una i dues veus',audience:'Grups i corals',sgae:'33932822',iswc:'T3425355397',audio:'https://soundcloud.com/duosuay/sento-amb-tu'},
-  {title:'Dona’m llum',slug:'dona-m-llum',genre:'Rumba',filter:'rumba',voices:'Dues veus',audience:'Grups i corals',sgae:'33932857',iswc:'T3425355751',audio:'https://soundcloud.com/duosuay/donam-llum'},
-  {title:'La Tona i el gat de mar',slug:'la-tona-i-el-gat-de-mar',genre:'Rumba',filter:'rumba',voices:'Dues veus',audience:'Grups, corals i escoles',sgae:'33932846',iswc:'T3425355637',audio:'https://soundcloud.com/duosuay/la-tona-i-el-gat-de-mar'},
-  {title:'Llums de Nadal',slug:'llums-de-nadal',genre:'Nadala',filter:'nadala',voices:'Dues veus',audience:'Escoles i corals',sgae:'34792231',iswc:'T3463187062',audio:'https://www.youtube.com/watch?v=RwK7o7uyD2Q',video:true},
-  {title:'Tió de Nadal',slug:'tio-de-nadal',genre:'Nadala',filter:'nadala',voices:'Dues veus',audience:'Escoles i corals',sgae:'34792336',iswc:'T3463187675'}
-];
-const shows = [
-  {title:'La Taverna de la Lola',img:'esp-taverna',category:'Havaneres i cançons de mar · 60 min',description:'Una taverna marinera acull històries de pescadors, faroners, mariners i dones que esperaven al port.',credit:'Creació amb Rosa Sanahuja i Eli Muñoz. Dramatúrgia i cançons pròpies: Joan Martínez. Obra escènica registrada a l’SGAE.',url:'https://duosuay.com/taverna/',cta:'Descobreix l’espectacle'},
-  {title:'Nadal [manual d’ús]',img:'esp-nadal',category:'Nadal · Tots els públics · 45 min',description:'Una proposta teatral i participativa en què el públic comparteix les nadales amb les intèrprets.',credit:'Dramatúrgia: Joan Martínez. Inclou les cançons pròpies Llums de Nadal i Tió de Nadal.',url:'https://duosuay.com/nadal/',cta:'Descobreix l’espectacle'},
-  {title:'Sota el mantell estelat',img:'esp-mantell',category:'Fires medievals · 40 min',description:'Dues trobairitz, una arqueta i cinc pergamins. Un relat que es desplega entre cançons fins a revelar qui els va escriure.',credit:'Dramatúrgia i cinc cançons pròpies: Joan Martínez.',url:'https://duosuay.com/contractacio/?esp=mantell',cta:'Demana informació'},
-  {title:'Celler de vida',img:'esp-celler',category:'Cellers i teatres · 40 min',description:'Després de la verema, un poble es retroba al celler. La lectura d’un discurs de la mestressa dona pas a la història.',credit:'Dramatúrgia i cinc cançons pròpies: Joan Martínez.',url:'https://duosuay.com/contractacio/?esp=celler',cta:'Demana informació'}
-];
-const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pdfIcon = '<svg width="15" height="18" viewBox="0 0 18 21" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 1h8l4 4v15H3z"/><path d="M11 1v5h4M6 11h6M6 14h6"/></svg>';
-document.querySelector('#songs').innerHTML = songs.map(song => `<article class="song" data-genre="${song.filter}" data-title="${escapeHTML(song.title)}"><div class="song-main"><div class="song-title"><h3>${escapeHTML(song.title)}</h3>${song.award?`<p class="mini-award">${escapeHTML(song.award)}</p>`:''}</div><div class="song-form"><span>${song.genre}</span><p>${song.voices}</p></div><div class="song-actions">${song.audio?`<button class="song-listen" data-play="${song.slug}" aria-label="${song.video?'Mira el videoclip de':'Escolta'} ${escapeHTML(song.title)}"><span class="play-small" aria-hidden="true"></span></button>`:''}<a class="pdf-link" href="${root}partitures/${song.slug}.pdf" download aria-label="Descarrega la partitura de ${escapeHTML(song.title)}, PDF">${pdfIcon} Partitura <span class="file-label">PDF</span></a></div></div><details><summary>Detalls de l’obra<span class="sr-only"> ${escapeHTML(song.title)}</span></summary><div class="song-detail"><a href="${root}partitures/${song.slug}.pdf" target="_blank" rel="noopener" aria-label="Obre la partitura de ${escapeHTML(song.title)} en una pestanya nova"><img src="img/${song.slug}.jpg" alt="Primera pàgina de ${escapeHTML(song.title)}" loading="lazy"></a><div><p>${song.audience}</p>${song.note?`<p>${song.note}</p>`:''}<p>Música i lletra: Joan Martínez (JRLP)</p><p>Codi SGAE ${song.sgae} · ISWC ${song.iswc}</p></div></div></details></article>`).join('');
-document.querySelector('#recordings').innerHTML = ['agafa-fort-el-timo','vela-blanca','sento-amb-tu','dona-m-llum'].map(slug => {const song=songs.find(s=>s.slug===slug);return `<article class="recording"><img src="img/${slug}.jpg" alt="" loading="lazy"><div><h3>${escapeHTML(song.title)}</h3><p>${song.genre} · Duo Suay</p></div><button class="play-button" data-play="${slug}" aria-label="Escolta ${escapeHTML(song.title)}"><span class="play-small" aria-hidden="true"></span></button></article>`;}).join('');
-document.querySelector('#shows').innerHTML = shows.map(show => `<article class="show"><a class="show-image" href="${show.url}" target="_blank" rel="noopener" aria-label="${escapeHTML(show.title)}, web del Duo Suay en una pestanya nova"><img src="img/${show.img}.jpg" alt="Cartell de ${escapeHTML(show.title)}" loading="lazy"></a><p class="show-category">${show.category}</p><h3>${show.title}</h3><p class="description">${show.description}</p><p class="show-credit">${show.credit}</p><a class="text-link" href="${show.url}" target="_blank" rel="noopener">${show.cta}<span class="sr-only">: ${escapeHTML(show.title)} (pestanya nova)</span></a></article>`).join('');
-let activeFilter = 'all';
-const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLowerCase();
-function filterSongs(){const query=normalize(document.querySelector('#search').value.trim());let count=0;document.querySelectorAll('.song').forEach(row=>{const show=(activeFilter==='all'||row.dataset.genre===activeFilter)&&normalize(row.dataset.title).includes(query);row.hidden=!show;if(show)count++;});document.querySelector('#result-count').textContent=count===1?'1 partitura':`${count} partitures`;document.querySelector('#empty').hidden=count!==0;}
-document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));filterSongs();}));
-document.querySelector('#search').addEventListener('input',filterSongs);
-document.querySelector('#reset-search').addEventListener('click',()=>{document.querySelector('#search').value='';document.querySelector('[data-filter="all"]').click();document.querySelector('#search').focus();});
-const dialog = document.querySelector('#player');
-let playerTrigger;
-document.querySelectorAll('[data-play]').forEach(button=>button.addEventListener('click',()=>{const song=songs.find(s=>s.slug===button.dataset.play);playerTrigger=button;document.querySelector('#player-title').textContent=song.title;document.querySelector('#player-external').href=song.audio;const frame=document.createElement('iframe');frame.title=`${song.video?'Videoclip':'Enregistrament'} de ${song.title}`;frame.allow='autoplay; encrypted-media; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=song.video?'https://www.youtube-nocookie.com/embed/RwK7o7uyD2Q':`https://w.soundcloud.com/player/?url=${encodeURIComponent(song.audio)}&color=%233d5646&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false`;const holder=document.querySelector('#player-frame');holder.classList.toggle('video',Boolean(song.video));holder.replaceChildren(frame);dialog.showModal();document.body.classList.add('modal-open');}));
-document.querySelector('#close-player').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();}});
-dialog.addEventListener('close',()=>{document.querySelector('#player-frame').replaceChildren();document.body.classList.remove('modal-open');playerTrigger?.focus();});
-const menuButton=document.querySelector('.menu-toggle');const menu=document.querySelector('#menu');
-function closeMenu(){menuButton.setAttribute('aria-expanded','false');menu.classList.remove('open');}
-menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open);});
-menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();menuButton.focus();}});
-const legacyHash = {'#obres':'#canconer','#digueu':'#contacte'};
-if(legacyHash[location.hash]) location.replace(legacyHash[location.hash]);
+// El contingut ja és a l'HTML; aquí només hi ha filtres, cerca, reproductor, menú i comptador.
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 
-// Conserva el recompte de descàrregues del cançoner original.
-document.addEventListener('click', event => {
-  const link = event.target.closest('a[download]');
+// Filtres i cerca
+let activeFilter = 'all';
+const normalize = v => v.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '').toLowerCase();
+function filterSongs() {
+  const q = normalize($('#search').value.trim());
+  let count = 0;
+  $$('.song').forEach(row => {
+    const show = (activeFilter === 'all' || row.dataset.genre === activeFilter) && normalize(row.dataset.name).includes(q);
+    row.hidden = !show;
+    if (show) count++;
+  });
+  $('#result-count').textContent = count === 1 ? '1 partitura' : `${count} partitures`;
+  $('#empty').hidden = count !== 0;
+}
+$$('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  activeFilter = b.dataset.filter;
+  $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  filterSongs();
+}));
+$('#search').addEventListener('input', filterSongs);
+$('#reset-search').addEventListener('click', () => {
+  $('#search').value = '';
+  $('[data-filter="all"]').click();
+  $('#search').focus();
+});
+
+// Reproductor
+const dialog = $('#player');
+let trigger;
+$$('[data-play]').forEach(b => b.addEventListener('click', () => {
+  const {title, audio, video} = b.dataset;
+  trigger = b;
+  $('#player-title').textContent = title;
+  $('#player-kind').textContent = video ? 'Videoclip' : 'Enregistrament';
+  $('#player-external').href = audio;
+  const frame = document.createElement('iframe');
+  frame.title = `${video ? 'Videoclip' : 'Enregistrament'} de ${title}`;
+  frame.allow = 'autoplay; encrypted-media; fullscreen';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = video
+    ? `https://www.youtube-nocookie.com/embed/${video}`
+    : `https://w.soundcloud.com/player/?url=${encodeURIComponent(audio)}&color=%233d5646&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false`;
+  $('#player-frame').classList.toggle('video', Boolean(video));
+  $('#player-frame').replaceChildren(frame);
+  dialog.showModal();
+  document.body.classList.add('modal-open');
+}));
+$('#close-player').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', ev => {
+  if (ev.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dialog.close();
+});
+dialog.addEventListener('close', () => {
+  $('#player-frame').replaceChildren();
+  document.body.classList.remove('modal-open');
+  trigger?.focus();
+});
+
+// Menú del mòbil
+const menuButton = $('.menu-toggle'), menu = $('#menu');
+const closeMenu = () => { menuButton.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); };
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  menu.classList.toggle('open', open);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); menuButton.focus(); }
+});
+
+// Enllaços antics
+const legacyHash = {'#obres': '#canconer', '#digueu': '#contacte', '#sobre-mi': '#autor'};
+if (legacyHash[location.hash]) location.replace(legacyHash[location.hash]);
+
+// Comptador: qualsevol descàrrega o obertura d'un PDF de partitura
+document.addEventListener('click', ev => {
+  const link = ev.target.closest('a[href$=".pdf"]');
   if (!link || !window.goatcounter?.count) return;
   window.goatcounter.count({path: 'canconer/baixada/' + link.getAttribute('href').split('/').pop(), title: 'Descàrrega partitura', event: true});
 });
