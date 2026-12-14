@@ -85,3 +85,23 @@ document.addEventListener('click', ev => {
   if (!link || !window.goatcounter?.count) return;
   window.goatcounter.count({path: 'canconer/baixada/' + link.getAttribute('href').split('/').pop(), title: 'Descàrrega partitura', event: true});
 });
+
+// Codi QR de les partitures impreses: ?qr=<obra> → compta l'escaneig, neteja l'adreça i porta a l'obra
+(() => {
+  const obra = new URLSearchParams(location.search).get('qr');
+  if (!obra || !/^[a-z0-9-]+$/.test(obra)) return;
+  history.replaceState(null, '', location.pathname + '#obra-' + obra);
+  const fitxa = document.getElementById('obra-' + obra);
+  if (fitxa) {
+    fitxa.querySelector('details')?.setAttribute('open', '');
+    const ves = () => fitxa.scrollIntoView({block: 'start', behavior: 'instant'});
+    ves();
+    window.addEventListener('load', ves, {once: true});
+  }
+  let intents = 0;
+  const compta = () => {
+    if (window.goatcounter?.count) window.goatcounter.count({path: 'canconer/qr/' + obra, title: 'Escaneig QR partitura', event: true});
+    else if (++intents < 40) setTimeout(compta, 250);
+  };
+  compta();
+})();
