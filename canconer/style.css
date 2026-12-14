@@ -125,3 +125,15 @@ body{line-height:1.5}
  .song-form span::after{content:' · '}
  .song-form p{display:inline}
 }
+/* ===== Llegibilitat 14-12-2026: text corrent més gran i més contrastat ===== */
+:root{--muted:#4c544e}
+body{font-size:17px}
+/* Text corrent */
+.intro{font-size:1.1875rem}
+.hero-description,.section-heading>p,.listen-intro>p:not(.eyebrow),.featured p:not(.eyebrow),.show p.description,.about-copy p,.about-copy>p:not(.large-text),.contact-layout>div>p,.steps{font-size:1.0625rem}
+/* Text secundari: com a mínim 15-16 px */
+.header nav,.filters button,.search input,.song-form span,.song-form p,.song-actions,.pdf-link,.song summary,.song-detail p,.catalog-footer,.recording p,.featured p.award,.stage-note,.about-role,.rights summary,.rights-content,.text-link,.show .text-link,.footer .text-link,.player-foot{font-size:1rem}
+.song-title .mini-award,.show .show-credit,.show .show-category,.listen-intro p.quiet,.contact-layout>div>p.contact-caption,.art-bottom small,.brand small,.footer p,.award small,.catalog-meta,.genres{font-size:.9375rem}
+.eyebrow{font-size:.8125rem}
+.file-label{font-size:.75rem}
+.footer p{max-width:none}
