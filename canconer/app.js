@@ -33,13 +33,13 @@ $('#reset-search').addEventListener('click', () => {
 const dialog = $('#player');
 let trigger;
 $$('[data-play]').forEach(b => b.addEventListener('click', () => {
-  const {title, audio, video} = b.dataset;
+  const {title, audio, video, kind = 'Enregistrament'} = b.dataset;
   trigger = b;
   $('#player-title').textContent = title;
-  $('#player-kind').textContent = video ? 'Videoclip' : 'Enregistrament';
+  $('#player-kind').textContent = kind;
   $('#player-external').href = audio;
   const frame = document.createElement('iframe');
-  frame.title = `${video ? 'Videoclip' : 'Enregistrament'} de ${title}`;
+  frame.title = `${kind} de ${title}`;
   frame.allow = 'autoplay; encrypted-media; fullscreen';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.src = video
@@ -78,6 +78,12 @@ document.addEventListener('keydown', ev => {
 // Enllaços antics
 const legacyHash = {'#obres': '#canconer', '#digueu': '#contacte', '#sobre-mi': '#autor'};
 if (legacyHash[location.hash]) location.replace(legacyHash[location.hash]);
+
+// Enllaços dels posts (#nom-de-l-obra): si l'apartat temporal ja no hi és, porta a la fitxa de l'obra
+{
+  const obra = location.hash.slice(1);
+  if (/^[a-z0-9-]+$/.test(obra) && !document.getElementById(obra) && document.getElementById('obra-' + obra)) location.replace('#obra-' + obra);
+}
 
 // Comptador: qualsevol descàrrega o obertura d'un PDF de partitura o d'un MP3
 document.addEventListener('click', ev => {
