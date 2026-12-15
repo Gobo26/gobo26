@@ -171,3 +171,16 @@ h1{font-size:clamp(3.4rem,5.2vw,4.8rem);line-height:1}
 .file-label{font-size:.8125rem}
 
 .featured p:not(.eyebrow){margin-bottom:18px}
+
+/* ===== Llums de Nadal: MP3 destacat (15-12-2026) ===== */
+.nadala{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:center;background:var(--dark);color:#f6f5f0;padding:36px 44px;margin-top:40px}
+.nadala .eyebrow{color:#d9c48a;margin:0 0 6px}
+.nadala h2{font:400 2.8rem/1.05 var(--serif);margin:0 0 10px}
+.nadala-copy>p:last-child{margin:0;font-size:1.125rem;line-height:1.5}
+.nadala audio{display:block;width:100%}
+.nadala-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 12px}
+.nadala .button{background:transparent;color:#f6f5f0;border:1px solid #f6f5f0}
+.nadala .button.primary{background:#f6f5f0;color:var(--dark)}
+.nadala .button:hover{background:#d9c48a;border-color:#d9c48a;color:var(--dark)}
+.nadala-credit{margin:0;font-size:1rem;color:#dfe4dc}
+@media(max-width:760px){.nadala{grid-template-columns:1fr;padding:28px 22px;margin-top:28px}.nadala h2{font-size:2.3rem}.nadala .button{flex:1 1 100%;text-align:center;justify-content:center}}

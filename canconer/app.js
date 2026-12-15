@@ -79,11 +79,11 @@ document.addEventListener('keydown', ev => {
 const legacyHash = {'#obres': '#canconer', '#digueu': '#contacte', '#sobre-mi': '#autor'};
 if (legacyHash[location.hash]) location.replace(legacyHash[location.hash]);
 
-// Comptador: qualsevol descàrrega o obertura d'un PDF de partitura
+// Comptador: qualsevol descàrrega o obertura d'un PDF de partitura o d'un MP3
 document.addEventListener('click', ev => {
-  const link = ev.target.closest('a[href$=".pdf"]');
+  const link = ev.target.closest('a[href$=".pdf"], a[href$=".mp3"]');
   if (!link || !window.goatcounter?.count) return;
-  window.goatcounter.count({path: 'canconer/baixada/' + link.getAttribute('href').split('/').pop(), title: 'Descàrrega partitura', event: true});
+  window.goatcounter.count({path: 'canconer/baixada/' + link.getAttribute('href').split('/').pop(), title: link.getAttribute('href').endsWith('.mp3') ? 'Descàrrega MP3' : 'Descàrrega partitura', event: true});
 });
 
 // Codi QR de les partitures impreses: ?qr=<obra> → compta l'escaneig, neteja l'adreça i porta a l'obra
