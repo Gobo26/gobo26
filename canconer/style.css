@@ -186,8 +186,7 @@ h1{font-size:clamp(3.4rem,5.2vw,4.8rem);line-height:1}
 @media(max-width:760px){.nadala{grid-template-columns:1fr;padding:28px 22px;margin-top:28px}.nadala h2{font-size:2.3rem}.nadala .button{flex:1 1 100%;text-align:center;justify-content:center}}
 
 /* ===== Obra compartida al Facebook: apartat temporal (15-12-2026) ===== */
-.shared{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:center;background:#dbe1d6;padding:40px 44px;margin-top:40px;scroll-margin-top:0}
-.shared+.nadala{margin-top:24px}
+.shared{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:center;background:#dbe1d6;padding:32px 44px;margin-top:28px}
 .shared .eyebrow{margin:0 0 6px}
 .shared h2{font:400 3.2rem/1.05 var(--serif);margin:0 0 14px}
 .shared-copy>p:not(.eyebrow):not(.shared-credit){font-size:1.125rem;line-height:1.5;margin:0 0 12px}
@@ -199,4 +198,4 @@ h1{font-size:clamp(3.4rem,5.2vw,4.8rem);line-height:1}
 .shared-play{display:flex;align-items:center;justify-content:center;gap:10px;background:#f6f5f0;color:var(--dark);min-height:50px;font-size:1.0625rem}
 .shared-video:hover .shared-play{background:var(--dark);color:#f6f5f0}
 .shared-score img{display:block;width:min(100%,340px);margin:auto}
-@media(max-width:760px){.shared{grid-template-columns:1fr;padding:28px 22px;margin-top:28px}.shared h2{font-size:2.5rem}.shared .button{flex:1 1 100%}}
+@media(max-width:760px){.shared{grid-template-columns:1fr;padding:22px;margin-top:16px}.shared h2{font-size:2.5rem}.shared .button{flex:1 1 100%}}
