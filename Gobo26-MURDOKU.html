@@ -2,7 +2,7 @@
 <html lang="ca">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gobo26 - Murdoku</title>
 <meta name="description" content="Murdoku: misteri deductiu de Gobo26. Col·loca els sospitosos seguint les pistes i descobreix l'assassí. Casos infinits i repte del dia.">
 <meta name="theme-color" content="#1e293b">
@@ -41,73 +41,72 @@ header{background:var(--ink); border-bottom:1px solid #334155; padding:10px 14px
 
 /* LAYOUT */
 main{flex:1; width:100%; max-width:1080px; margin:0 auto; padding:10px 12px 30px;}
-.controls{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;}
-.controls button{flex:1 1 auto; min-width:74px; padding:8px 6px; border:2px solid var(--line2);
-  border-radius:8px; background:#fff; color:var(--ink2); cursor:pointer;
-  font:inherit; font-size:.78rem; font-weight:700; transition:all .15s;}
+.controls{display:flex; gap:5px; margin-bottom:10px;}
+.controls button{flex:1 1 0; min-width:0; padding:9px 2px; border:2px solid var(--line2); border-radius:8px; background:#fff; color:var(--ink2); cursor:pointer; font:inherit; font-size:.78rem; font-weight:700; white-space:nowrap;}
 .controls button:hover{background:#eef2f7;}
 .controls button.actiu{background:var(--ink); border-color:var(--ink); color:#fff;}
 .controls .nou{background:var(--vermell); border-color:var(--vermell); color:#fff;}
 .controls .nou:hover{background:#991b1b;}
-.controls .diari{background:var(--ambre); border-color:var(--ambre); color:#fff;}
-.controls .diari:hover{background:#b45309;}
+.controls .diari.actiu{background:var(--ambre); border-color:var(--ambre);}
+button:focus-visible{outline:3px solid #f59e0b; outline-offset:1px;} button{touch-action:manipulation;}
 
 .wrap{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;}
 .col-joc{flex:1 1 340px; min-width:300px; display:flex; flex-direction:column; gap:12px;}
 .col-info{flex:1 1 300px; min-width:270px; display:flex; flex-direction:column; gap:12px;}
 
 /* DOSSIER / HISTÒRIA */
-.dossier{background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--vermell);
-  border-radius:10px; padding:14px 16px; box-shadow:0 1px 3px rgba(0,0,0,.05);}
-.dossier .cas-titol{font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--vermell); margin-bottom:6px; display:flex; align-items:center; gap:6px;}
-.dossier h2{font-size:1.05rem; color:var(--ink); margin-bottom:8px; line-height:1.25;}
-.dossier p{font-size:.9rem; line-height:1.55;}
-.dossier .arma{margin-top:8px; font-size:.82rem; color:var(--ink2);}
-.dossier .arma b{color:var(--ink);}
+.dossier{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 14px;}
+.dossier .cas-titol{font-size:.76rem; font-weight:700; color:var(--vermell);}
+.dossier h2{font-size:1.1rem; color:var(--ink); margin:1px 0 3px; line-height:1.25;}
+.dossier p{font-size:.9rem; line-height:1.45;}
+
+
 
 /* TAULER */
-.taula-embolcall{background:var(--panel); border:1px solid var(--line); border-radius:12px;
-  padding:12px; box-shadow:0 1px 3px rgba(0,0,0,.05);}
-.board{display:grid; gap:5px; width:100%; max-width:540px; margin:0 auto;}
-.cel{position:relative; aspect-ratio:1/1; border:1px solid var(--line2); border-radius:8px;
+.taula-embolcall{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px 10px 10px 4px;}
+.board{display:grid; gap:4px; width:100%; max-width:min(540px,calc(100dvh - 250px)); min-width:260px; margin:0 auto;}
+.regla{display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:800; color:#64748b;}
+.cel{font:inherit; color:inherit; min-width:0; position:relative; aspect-ratio:1/1; border:1px solid var(--line2); border-radius:8px;
   background:linear-gradient(160deg,#fbfcfe,#eef2f7); cursor:pointer; overflow:hidden;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:2px; transition:transform .08s, box-shadow .12s, border-color .12s;}
 .cel:hover{border-color:var(--blau);}
 .cel:active{transform:scale(.96);}
 .cel .room-ic{font-size:1.15rem; line-height:1;}
-.cel .room-nom{font-size:.5rem; font-weight:700; color:var(--ink3); text-align:center;
-  line-height:1.05; margin-top:2px; text-transform:uppercase; letter-spacing:.02em;
-  max-width:100%; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+.cel .room-nom{font-size:.5rem; font-weight:700; color:#55657c; text-align:center;
+  line-height:1.08; margin-top:2px;
+  max-width:100%; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical;}
 .cel.victima{background:linear-gradient(160deg,#fee2e2,#fecaca); border-color:var(--victima);}
 .cel.victima .room-nom{color:var(--victima);}
-.cel .cos{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  font-size:1.4rem; opacity:.9; pointer-events:none;}
+.cel .cos{position:absolute; top:1px; right:2px; font-size:1rem; line-height:1; pointer-events:none;}
 .cel.conflicte{border-color:var(--vermell); box-shadow:inset 0 0 0 2px var(--vermell);}
 .cel.correcte-flash{border-color:var(--verd); box-shadow:inset 0 0 0 2px var(--verd);}
-.cel .avatar{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-  width:62%; height:62%; border-radius:50%; display:flex; align-items:center; justify-content:center;
+.cel .avatar{position:absolute; top:2px; left:50%; transform:translateX(-50%); height:58%; aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center;
   color:#fff; font-weight:900; font-size:1rem; box-shadow:0 2px 5px rgba(0,0,0,.3); border:2px solid rgba(255,255,255,.85);}
-.cel .destaca{position:absolute; inset:0; box-shadow:inset 0 0 0 3px var(--blau); border-radius:8px; pointer-events:none;}
+.cel .creu{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.9rem; font-weight:900; color:var(--vermell); background:rgba(255,255,255,.45);}
+.cel.fora>.room-ic,.cel.fora>.room-nom,.cel.fora>.cos{opacity:.28;}
+.cel.fora{background:#dfe5ed;}
+.cel.triada{border-color:var(--blau); box-shadow:inset 0 0 0 3px var(--blau);}
+
 .board.n4 .cel .avatar{font-size:1.2rem;}
-.board.n4 .cel .room-nom{font-size:.62rem;}
+.board.n4 .cel .room-nom{font-size:.76rem;}
 .board.n4 .cel .room-ic{font-size:1.5rem;}
-.board.n5 .cel .room-nom{font-size:.54rem;}
+.board.n5 .cel .room-nom{font-size:.66rem;}
 .board.n5 .cel .room-ic{font-size:1.3rem;}
-.board.n6 .cel .room-nom{font-size:.46rem;}
+.board.n6 .cel .room-nom{font-size:.58rem;}
 .board.n6 .cel .room-ic{font-size:1.05rem;}
 .board.n6 .cel .avatar{font-size:.82rem; border-width:1px;}
 
 /* SAFATA SOSPITOSOS */
-.tray-tit, .clues-tit{font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--ink2); margin:2px 0 6px; display:flex; align-items:center; justify-content:space-between;}
+.hint{font-size:.8rem; font-weight:600; color:#64748b;}
+.tray-tit, .clues-tit{font-size:.92rem; font-weight:800;
+  color:var(--ink); margin:0 0 6px; gap:10px; display:flex; align-items:center; justify-content:space-between;}
 .tray{display:flex; flex-wrap:wrap; gap:7px;}
 .chip{display:flex; align-items:center; gap:7px; padding:6px 10px 6px 6px; border:2px solid var(--line2);
   border-radius:40px; background:#fff; cursor:pointer; font:inherit; transition:all .12s;}
 .chip:hover{border-color:var(--ink2);}
 .chip.sel{border-color:var(--blau); box-shadow:0 0 0 3px rgba(37,99,235,.18); background:#eff6ff;}
-.chip.colocat{opacity:.42;}
+.chip.colocat{opacity:.5;} .chip.colocat.sel{opacity:1;}
 .chip .av{width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   color:#fff; font-weight:900; font-size:.9rem; flex-shrink:0; border:2px solid rgba(255,255,255,.8);}
 .chip .nom{font-size:.86rem; font-weight:700; color:var(--ink);}
@@ -115,41 +114,47 @@ main{flex:1; width:100%; max-width:1080px; margin:0 auto; padding:10px 12px 30px
 
 /* TOOLBAR */
 .toolbar{display:flex; gap:6px; flex-wrap:wrap;}
-.toolbar button{flex:1 1 auto; min-width:88px; padding:9px 6px; border:2px solid var(--line2);
-  border-radius:8px; background:#fff; color:var(--ink2); cursor:pointer; font:inherit;
-  font-size:.8rem; font-weight:700; transition:all .15s; display:flex; align-items:center; justify-content:center; gap:5px;}
+.toolbar button{flex:1 1 auto; min-width:30%; padding:10px 6px; border:2px solid var(--line2); border-radius:8px; background:#fff; color:var(--ink2); cursor:pointer; font:inherit; font-size:.82rem; font-weight:700;}
+.toolbar button:disabled{opacity:.4; cursor:default;}
+.toolbar button.on{background:var(--vermell-clar); border-color:var(--vermell); color:var(--vermell);}
+.toolbar button.pend{background:#fef3c7; border-color:var(--ambre); color:#92400e;}
 .toolbar button:hover{background:#eef2f7;}
-.toolbar .comprova{background:var(--blau); border-color:var(--blau); color:#fff;}
-.toolbar .comprova:hover{background:var(--blau-fosc);}
+
+
 
 /* PISTES */
 .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
   box-shadow:0 1px 3px rgba(0,0,0,.05);}
-.clues{list-style:none; display:flex; flex-direction:column; gap:8px;}
-.clues li{display:flex; gap:9px; font-size:.9rem; line-height:1.4; color:var(--ink);
-  padding:9px 11px; background:#f8fafc; border:1px solid var(--line); border-radius:8px;}
-.clues li .num{flex-shrink:0; width:20px; height:20px; border-radius:50%; background:var(--ink);
-  color:#fff; font-size:.7rem; font-weight:800; display:flex; align-items:center; justify-content:center;}
-.clues li.feta{opacity:.5; text-decoration:line-through; text-decoration-color:var(--ink3);}
+.clues{list-style:none; display:flex; flex-direction:column; gap:6px;}
+.clues button{width:100%; display:flex; gap:9px; font:inherit; font-size:.93rem; line-height:1.4; color:var(--ink); text-align:left; cursor:pointer;
+  padding:8px 10px; background:#f8fafc; border:1px solid var(--line); border-radius:8px;}
+.clues .num{flex-shrink:0; width:21px; height:21px; border-radius:50%; background:var(--ink); color:#fff; font-size:.74rem; font-weight:800; display:flex; align-items:center; justify-content:center;}
+.clues .feta{opacity:.55;} .clues .feta .txt{text-decoration:line-through;}
+.clues .mira{opacity:1; background:#fef3c7; border-color:var(--ambre);}
+.clues .dolenta{opacity:1; background:var(--vermell-clar); border-color:var(--vermell);}
 
 /* RÈCORDS */
 .records{display:flex; gap:8px; flex-wrap:wrap;}
 .rec-card{flex:1 1 80px; background:#f8fafc; border:1px solid var(--line); border-radius:9px; padding:9px; text-align:center;}
+.rec-card.ample{flex-basis:100%;}
 .rec-card .n{font-size:1.05rem; font-weight:900; color:var(--ink);}
-.rec-card .l{font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink3); margin-top:2px;}
+.rec-card .l{font-size:.74rem; font-weight:600; color:#64748b; margin-top:2px;}
 
 /* MISSATGE FLOTANT */
-#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
-  background:var(--ink); color:#fff; padding:11px 18px; border-radius:30px; font-size:.86rem; font-weight:600;
-  box-shadow:0 6px 20px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:all .25s; z-index:60; max-width:90vw; text-align:center;}
-#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+#toast{position:fixed; left:0; right:0; margin:0 auto; top:54px; width:max-content; max-width:min(92vw,460px); transform:translateY(-14px);
+  background:var(--ink); color:#fff; padding:11px 18px; border-radius:14px; font-size:.9rem; font-weight:600; line-height:1.35;
+  box-shadow:0 6px 20px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:all .2s; z-index:60; text-align:center;}
+#toast.show{opacity:1; transform:none;}
+#ajuda-joc{display:none; background:#fef3c7; border:1px solid var(--ambre); border-radius:10px; padding:10px 13px; font-size:.92rem; line-height:1.45; color:#78350f;}
+#ajuda-joc.show{display:block;} #ajuda-joc.err{background:var(--vermell-clar); border-color:var(--vermell); color:var(--victima);}
+#ajuda-joc p+p{margin-top:5px;}
 #toast.bo{background:var(--verd);} #toast.err{background:var(--vermell);}
 
 /* MODAL */
 .modal-bg{position:fixed; inset:0; background:rgba(15,23,42,.72); display:none; align-items:center;
   justify-content:center; z-index:70; padding:18px; backdrop-filter:blur(2px);}
 .modal-bg.show{display:flex;}
-.modal{background:#fff; border-radius:16px; max-width:420px; width:100%; padding:26px 22px; text-align:center;
+.modal{max-height:92dvh; overflow:auto; background:#fff; border-radius:16px; max-width:420px; width:100%; padding:26px 22px; text-align:center;
   box-shadow:0 20px 50px rgba(0,0,0,.4); animation:pop .3s ease;}
 @keyframes pop{from{opacity:0; transform:scale(.9) translateY(10px);} to{opacity:1; transform:scale(1);}}
 .modal .big{font-size:2.6rem; line-height:1; margin-bottom:8px;}
@@ -157,10 +162,11 @@ main{flex:1; width:100%; max-width:1080px; margin:0 auto; padding:10px 12px 30px
 .modal p{font-size:.95rem; line-height:1.5; margin-bottom:8px;}
 .modal .assassi{background:var(--vermell-clar); border:1px solid #fca5a5; border-radius:10px; padding:11px; margin:12px 0;
   color:var(--victima); font-weight:700;}
+.modal .confessio{font-style:italic; color:var(--ink);}
 .modal .stats{display:flex; gap:10px; justify-content:center; margin:14px 0;}
 .modal .stats div{flex:1; background:#f1f5f9; border-radius:9px; padding:9px;}
 .modal .stats .n{font-size:1.2rem; font-weight:900; color:var(--ink);}
-.modal .stats .l{font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink3); font-weight:700;}
+.modal .stats .l{font-size:.76rem; color:#64748b; font-weight:600;}
 .modal button{width:100%; padding:12px; border:0; border-radius:10px; background:var(--blau); color:#fff;
   font:inherit; font-size:.95rem; font-weight:800; cursor:pointer; margin-top:6px;}
 .modal button:hover{background:var(--blau-fosc);}
@@ -179,6 +185,7 @@ main{flex:1; width:100%; max-width:1080px; margin:0 auto; padding:10px 12px 30px
 footer{background:var(--ink); color:rgba(255,255,255,.55); text-align:center; padding:12px;
   font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:auto;}
 footer a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.3);}
+@media(prefers-reduced-motion:reduce){.confetti{display:none;} .modal{animation:none;}}
 </style>
 </head>
 <body>
@@ -190,59 +197,59 @@ footer a{color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,
   <div class="hdr-title">🔪 Murdoku</div>
   <div class="hdr-right">
     <span id="timer">00:00</span>
-    <button class="icon-btn" id="btn-so" title="So" onclick="toggleSo()">🔊</button>
-    <button class="icon-btn" title="Com es juga" onclick="obreAjuda()">❓</button>
+    <button type="button" class="icon-btn" id="btn-so" aria-label="So" onclick="toggleSo()">🔊</button>
+    <button type="button" class="icon-btn" aria-label="Com es juga" onclick="obreAjuda()">❓</button>
   </div>
 </header>
 
 <main>
   <div class="controls">
-    <button data-dif="facil" onclick="triaDif('facil')">Fàcil · 4×4</button>
-    <button data-dif="mitja" onclick="triaDif('mitja')">Mitjà · 5×5</button>
-    <button data-dif="dificil" onclick="triaDif('dificil')">Difícil · 6×6</button>
-    <button class="diari" onclick="jugaDiari()">📅 Repte del dia</button>
-    <button class="nou" onclick="casNou()">🔄 Cas nou</button>
+    <button type="button" data-dif="facil" onclick="triaDif('facil')">Fàcil</button>
+    <button type="button" data-dif="mitja" onclick="triaDif('mitja')">Mitjà</button>
+    <button type="button" data-dif="dificil" onclick="triaDif('dificil')">Difícil</button>
+    <button type="button" class="diari" onclick="jugaDiari()">📅 Diari</button>
+    <button type="button" class="nou" onclick="casNou()">Cas nou</button>
   </div>
 
   <div class="wrap">
     <div class="col-joc">
       <div class="dossier">
-        <div class="cas-titol"><span id="cas-badge">Cas obert</span></div>
+        <div class="cas-titol" id="cas-badge">Cas obert</div>
         <h2 id="cas-titol">—</h2>
         <p id="cas-text">—</p>
-        <div class="arma" id="cas-arma"></div>
       </div>
 
-      <div class="taula-embolcall">
-        <div id="board" class="board"></div>
-      </div>
+      <div class="taula-embolcall"><div id="board" class="board"></div></div>
 
       <div>
-        <div class="tray-tit"><span>👥 Sospitosos</span><span id="tray-hint" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink3)">Tria'n un i toca una habitació</span></div>
+        <div class="tray-tit"><span>Sospitosos</span><span id="tray-hint" class="hint"></span></div>
         <div id="tray" class="tray"></div>
       </div>
 
       <div class="toolbar">
-        <button class="comprova" onclick="comprova()">✔️ Comprova</button>
-        <button onclick="donaPista()">💡 Pista</button>
-        <button onclick="treuTot()">🧹 Treu tot</button>
+        <button type="button" id="b-creu" aria-pressed="false" onclick="canviaMode()">✕ Descarta</button>
+        <button type="button" id="b-desfes" onclick="desfes()">↩️ Desfés</button>
+        <button type="button" id="b-pista" onclick="donaPista()">💡 Pista</button>
+        <button type="button" onclick="comprova()">✅ Com vaig?</button>
+        <button type="button" onclick="treuTot()">🧹 Treu tot</button>
       </div>
+      <div id="ajuda-joc" role="status" aria-live="polite"></div>
     </div>
 
     <div class="col-info">
       <div class="panel">
-        <div class="clues-tit">🔍 Pistes</div>
+        <div class="clues-tit"><span>Pistes</span><span class="hint">Toca-les per ratllar-les</span></div>
         <ol class="clues" id="clues"></ol>
       </div>
       <div class="panel">
-        <div class="clues-tit">🏆 Els teus rècords</div>
+        <div class="clues-tit">Els teus rècords</div>
         <div class="records" id="records"></div>
       </div>
     </div>
   </div>
 </main>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal-bg" id="modal-bg">
   <div class="modal" id="modal"></div>
@@ -276,33 +283,6 @@ function permutacions(n){
   _permCache[n]=res; return res;
 }
 
-/* ---------- Resolutor: compta solucions fins a un límit ----------
-   Una configuració = dues permutacions (rowOf, colOf) sobre els sospitosos.
-   Les pistes es divideixen per dependència per podar l'exploració. */
-function comptaSolucions(N, clues, limit){
-  const perms=permutacions(N);
-  const rC=[], cC=[], bC=[];
-  for(const c of clues){ if(c.dep==='row')rC.push(c); else if(c.dep==='col')cC.push(c); else bC.push(c); }
-  let count=0;
-  for(let a=0;a<perms.length;a++){
-    const rowOf=perms[a];
-    let ok=true;
-    for(let x=0;x<rC.length;x++){ if(!rC[x].test(rowOf,null)){ok=false;break;} }
-    if(!ok) continue;
-    for(let b=0;b<perms.length;b++){
-      const colOf=perms[b];
-      let ok2=true;
-      for(let x=0;x<cC.length;x++){ if(!cC[x].test(null,colOf)){ok2=false;break;} }
-      if(!ok2) continue;
-      for(let x=0;x<bC.length;x++){ if(!bC[x].test(rowOf,colOf)){ok2=false;break;} }
-      if(!ok2) continue;
-      count++;
-      if(count>=limit) return count;
-    }
-  }
-  return count;
-}
-
 /* ---------- Escenaris ---------- */
 const SCENARIS=[
  { id:'mansio', titol:'La mansió Vallgorner', accent:'#7c3aed',
@@ -318,7 +298,8 @@ const SCENARIS=[
      ['🪴','Hivernacle'],['🍷','Celler'],['📦','Golfes'],['🧹','Traster'],['🚗','Garatge'],['💼','Estudi'],
      ['🎱','Sala de billar'],['🚬','Fumador'],['🪑','Rebedor'],['🌇','Terrassa'],['🌳','Jardí'],['⛪','Capella'],
      ['🗡️','Armeria'],['🧺','Bugaderia'],['💄','Tocador'],['🗺️','Sala de mapes'],['🔭','Observatori'],['🕯️','Cripta'],
-     ['💧','Pou'],['🐴','Estable'],['🏛️','Porxo'],['🗼','Torre'],['🕳️','Soterrani'],['🧥','Guarda-roba'] ] },
+     ['💧','Pou'],['🐴','Estable'],['🏛️','Porxo'],['🗼','Torre'],['🕳️','Soterrani'],['🧥','Guarda-roba'] ],
+   confessions:["Trenta anys esperant l'herència, i ara resulta que ho deixava tot al gat.", "Tothom sabia que feia trampes a la brisca. Jo només ho vaig dir més fort.", "Em va fer polir la plata. Tota. Tres cops.", "El retrat del saló era meu, i s'hi va fer pintar un bigoti."] },
  { id:'hotel', titol:'L\'Hotel Miramar', accent:'#0891b2',
    victims:[{n:'el director Salas',g:'m'},{n:'una clienta misteriosa',g:'f'},{n:'el cuiner en cap',g:'m'},{n:'la hereva Ferrer',g:'f'}],
    weapons:['una ampolla de xampany','el cordó d\'un barnús','un cendrer de vidre','somnífers a la copa','un ganivet de cuina','una tovallola humida'],
@@ -332,7 +313,8 @@ const SCENARIS=[
      ['🌅','Terrassa'],['🌴','Jardí'],['🅿️','Aparcament'],['🧺','Bugaderia'],['🥫','Rebost'],['🍷','Celler'],
      ['💼','Direcció'],['⚙️','Calderes'],['🛗','Ascensor'],['🎲','Sala de jocs'],['🪩','Discoteca'],['🗝️','Consergeria'],
      ['📦','Magatzem'],['🏙️','Terrat'],['🪟','Balcó'],['🚿','Vestidor'],['☕','Cafeteria'],['📊','Sala de reunions'],
-     ['🎼','Saló de ball'],['🧥','Guarda-roba'],['🔭','Mirador'],['🛏️','Habitació 7'],['🚬','Fumador'],['📚','Biblioteca'] ] },
+     ['🎼','Saló de ball'],['🧥','Guarda-roba'],['🔭','Mirador'],['🛏️','Habitació 7'],['🚬','Fumador'],['📚','Biblioteca'] ],
+   confessions:["Vaig demanar una habitació amb vista al mar. Amb vista al mar!", "Em va deixar una sola estrella a la ressenya. Una.", "Cada matí, a les set, l'aspiradora davant de la meva porta.", "Havia descobert qui es menjava els bombons dels coixins."] },
  { id:'creuer', titol:'El creuer Estrella del Mar', accent:'#0369a1',
    victims:[{n:'el capità Roure',g:'m'},{n:'un passatger clandestí',g:'m'},{n:'l\'armadora Bonet',g:'f'},{n:'la cantant del creuer',g:'f'}],
    weapons:['un rem de fusta','una àncora petita','verí al còctel','un cap de corda','un ganxo de pescador','una bengala encesa'],
@@ -343,16 +325,17 @@ const SCENARIS=[
      {nom:'Boix',art:'en',emoji:'🕵️',color:'#16a34a'},{nom:'Sofia',art:'la',emoji:'👩🏻',color:'#7c3aed'} ],
    rooms:[['⚓','Coberta'],['🧭','Pont'],['🛞','Timonera'],['🍽️','Menjador'],['🍸','Bar'],['🍳','Cuina'],
      ['🛏️','Camarot 1'],['🛌','Camarot 2'],['🚪','Camarot 3'],['💆','Spa'],['🏊','Piscina'],['🎰','Casino'],
-     ['🎭','Teatre'],['📚','Biblioteca'],['🔭','Mirador'],['🛟','Bots salvavides'],['⚙️','Sala de màquines'],['🔥','Calderes'],
+     ['🎭','Teatre'],['📚','Biblioteca'],['🔭','Mirador'],['🛟','Salvavides'],['⚙️','Màquines'],['🔥','Calderes'],
      ['🥫','Rebost'],['🍷','Celler'],['🧺','Bugaderia'],['🚿','Vestidors'],['🩺','Infermeria'],['📻','Sala de ràdio'],
      ['🗺️','Sala de mapes'],['🎼','Saló de ball'],['💼','Despatx'],['🅿️','Garatge'],['🧊','Cambra freda'],['🪝','Bodega'],
-     ['🚬','Fumador'],['🍹','Solàrium'],['🛗','Ascensor'],['🪟','Ull de bou'],['⛴️','Popa'],['🚩','Proa'] ] },
+     ['🚬','Fumador'],['🍹','Solàrium'],['🛗','Ascensor'],['🪟','Ull de bou'],['⛴️','Popa'],['🚩','Proa'] ],
+   confessions:["Deia que el vaixell no es movia. Jo feia quatre dies que no sopava.", "Va guardar-se sis gandules amb sis tovalloles. Sis.", "El mapa del tresor era autèntic, i només n'hi havia un.", "Cantava havaneres desafinant a les tres de la matinada."] },
  { id:'teatre', titol:'El Teatre Coliseum', accent:'#b45309',
    victims:[{n:'el primer actor',g:'m'},{n:'l\'empresari del teatre',g:'m'},{n:'la diva retirada',g:'f'},{n:'el mestre de cor',g:'m'}],
    weapons:['un candeler d\'escenari','la corda d\'un teló','verí al got d\'aigua','una daga d\'atrezzo ben real','una barra de ferro','una bufanda de seda'],
    suspects:[
      {nom:'Vives',art:'en',emoji:'🎩',color:'#2563eb'},{nom:'Laia',art:'la',emoji:'💃',color:'#db2777'},
-     {nom:'Bru',art:'en',emoji:'🧔',color:'#0891b2'},{nom:'Simó',art:'en',emoji:'🧑',color:'#16a34a'},
+     {nom:'Bru',art:'en',emoji:'🧔',color:'#0891b2'},{nom:'Dídac',art:'en',emoji:'🧑',color:'#16a34a'},
      {nom:'Rita',art:'la',emoji:'👩‍🦰',color:'#be123c'},{nom:'Genís',art:'en',emoji:'👨‍🔧',color:'#b45309'},
      {nom:'Soler',art:'la',emoji:'👵',color:'#ca8a04'},{nom:'Amat',art:"l'",emoji:'🕵️',color:'#7c3aed'} ],
    rooms:[['🎭','Escenari'],['🎬','Bambolines'],['🪑','Platea'],['🎩','Llotges'],['🎻','Fossat'],['🚪','Vestíbul'],
@@ -360,400 +343,505 @@ const SCENARIS=[
      ['📚','Arxiu'],['🎹','Sala d\'assaig'],['🔦','Cabina de llums'],['🎚️','Cabina de so'],['🧵','Sastreria'],['🪮','Perruqueria'],
      ['🪜','Teler'],['🧰','Atrezzo'],['🚽','Lavabos'],['☕','Cafeteria'],['🌂','Guarda-roba'],['🛗','Ascensor'],
      ['🪟','Foyer'],['🕯️','Soterrani'],['🏛️','Peristil'],['🎪','Galliner'],['📽️','Projecció'],['🎨','Escenografia'],
-     ['🔩','Tramoia'],['🥁','Percussió'],['🎷','Sala de vent'],['👑','Llotja reial'],['🚬','Fumador'],['🗝️','Consergeria'] ] }
+     ['🔩','Tramoia'],['🥁','Percussió'],['🎷','Sala de vent'],['👑','Llotja reial'],['🚬','Fumador'],['🗝️','Consergeria'] ],
+   confessions:["Deia les meves rèpliques abans que jo. Cada nit.", "Va mirar el mòbil a primera fila, durant el meu monòleg.", "Feia tretze temporades que esperava la substitució.", "Em va dir que la meva mort a escena no era creïble. Doncs mira."] },
+ { id:'tren', titol:'El tren de nit', accent:'#4d7c0f',
+   victims:[{n:'el banquer Oriol',g:'m'},{n:'la baronessa Desclot',g:'f'},{n:'el revisor en cap',g:'m'},{n:'la comptable Planes',g:'f'}],
+   weapons:['una pala de carbó','el fre d\'emergència','un te massa carregat','una maleta plena de plom','un fanal de senyals','una corbata de seda'],
+   suspects:[
+     {nom:'Gras',art:'en',emoji:'🧑‍✈️',color:'#2563eb'},{nom:'Wanda',art:'la',emoji:'💃',color:'#db2777'},
+     {nom:'Pol',art:'en',emoji:'🧑',color:'#0891b2'},{nom:'Mercè',art:'la',emoji:'👵',color:'#ca8a04'},
+     {nom:'Tarrés',art:'en',emoji:'👨‍🔧',color:'#b45309'},{nom:'Dolça',art:'la',emoji:'👩🏻',color:'#7c3aed'},
+     {nom:'Feliu',art:'en',emoji:'🎩',color:'#16a34a'},{nom:'Jana',art:'la',emoji:'👩‍🦰',color:'#be123c'} ],
+   rooms:[['🚂','Locomotora'],['🪨','Carbonera'],['🍽️','Restaurant'],['🍳','Cuina'],['🍸','Vagó bar'],['🛏️','Llit 1'],
+     ['🛌','Llit 2'],['💤','Llit 3'],['👑','Vagó reial'],['💼','Primera classe'],['🪑','Segona classe'],['🧺','Tercera classe'],
+     ['📦','Equipatges'],['✉️','Vagó correu'],['🎫','Revisor'],['🚿','Lavabo'],['🚬','Fumador'],['📚','Biblioteca'],
+     ['🎹','Saló del piano'],['♟️','Saló de jocs'],['🪟','Passadís'],['🚪','Plataforma'],['🌌','Mirador'],['🐕','Gossera'],
+     ['🧊','Nevera'],['🥖','Rebost'],['🍷','Celler'],['🩺','Infermeria'],['📻','Telègraf'],['🔧','Taller'],
+     ['🧹','Armari'],['🔐','Caixa forta'],['🫖','Saló de te'],['💇','Barberia'],['🧳','Consigna'],['🚩','Vagó de cua'] ],
+   confessions:['Em va prendre el llit de baix. Fa trenta anys que demano el llit de baix.','Tres estacions parlant-me de les seves inversions. Tres!','Jo només volia que el tren arribés puntual per una vegada.','Sabia què duia jo a la maleta. I no eren pas mudes.'] },
+ { id:'coral', titol:'L\'última nota de la coral', accent:'#be123c',
+   victims:[{n:'el tenor solista',g:'m'},{n:'la soprano convidada',g:'f'},{n:'el crític musical',g:'m'},{n:'la tresorera de la coral',g:'f'}],
+   weapons:['una batuta esmolada','un diapasó de ferro','un faristol plegable','un metrònom de marbre','el cordill del teló','una til·la sospitosa'],
+   suspects:[
+     {nom:'Remei',art:'la',emoji:'👵',color:'#ca8a04'},{nom:'Jaume',art:'en',emoji:'🧔',color:'#2563eb'},
+     {nom:'Clara',art:'la',emoji:'👩🏼',color:'#be123c'},{nom:'Biel',art:'en',emoji:'🧑‍🦱',color:'#0891b2'},
+     {nom:'Tecla',art:'la',emoji:'👩‍🦰',color:'#db2777'},{nom:'Narcís',art:'en',emoji:'🎩',color:'#b45309'},
+     {nom:'Fina',art:'la',emoji:'👩🏻',color:'#7c3aed'},{nom:'Vicenç',art:'en',emoji:'👨‍🦳',color:'#16a34a'} ],
+   rooms:[['🎼','Sala d\'assaig'],['🎹','Sala del piano'],['🎭','Escenari'],['🎶','Tarimes'],['🪑','Platea'],['🪟','Galeria'],
+     ['📚','Arxiu'],['🖨️','Fotocòpies'],['👗','Vestidor'],['🪞','Camerino'],['☕','Bar'],['🍳','Cuina'],
+     ['🍪','Berenar'],['🎻','Cordes'],['🎺','Metalls'],['🥁','Percussió'],['🔔','Campanar'],['⛪','Capella'],
+     ['🎚️','Cabina de so'],['🔦','Llums'],['🎟️','Taquilla'],['🚪','Vestíbul'],['🧥','Guarda-roba'],['💼','Secretaria'],
+     ['🏆','Vitrina'],['📻','Estudi'],['🪜','Escala'],['📦','Magatzem'],['🧹','Traster'],['🚻','Lavabos'],
+     ['🌳','Pati'],['🅿️','Aparcament'],['🕯️','Soterrani'],['🏙️','Terrat'],['🗝️','Consergeria'],['🪴','Claustre'] ],
+   confessions:['Vint anys dient-li que respirés al compàs vuit. Vint!','Sempre, sempre mig to baix. Algú ho havia d\'aturar.','El solo era meu. Ho deia la partitura i ho deia tothom.','Va picar de mans entre moviments. Dues vegades.'] }
 ];
 
-const DIFS={ facil:{N:4,nom:'Fàcil'}, mitja:{N:5,nom:'Mitjà'}, dificil:{N:6,nom:'Difícil'} };
+const DIFS={ facil:{N:4,nom:'Fàcil',directes:3,repetir:2,lliga:2,intents:40}, mitja:{N:5,nom:'Mitjà',directes:2,repetir:2,lliga:3,intents:40}, dificil:{N:6,nom:'Difícil',directes:2,repetir:2,lliga:4,intents:12} };
 
 /* ---------- Format de noms i posicions (català) ---------- */
 function artCap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function nomCap(s){ return s.art==="l'" ? "L'"+s.nom : artCap(s.art)+" "+s.nom; }
 function nomMin(s){ return s.art==="l'" ? "l'"+s.nom : s.art+" "+s.nom; }
-function filaText(r,N){ if(r===0)return "a la fila de més amunt"; if(r===N-1)return "a la fila de més avall"; return "a la fila "+(r+1)+" (comptant des de dalt)"; }
-function colText(c,N){ if(c===0)return "a la columna de més a l'esquerra"; if(c===N-1)return "a la columna de més a la dreta"; return "a la columna "+(c+1)+" (des de l'esquerra)"; }
+const deNom=s=>s.art==='en'?'d\'en '+s.nom:'de '+nomMin(s);
+const lletra=c=>'ABCDEF'[c];
+const esDona=s=>s.art==='la'||['Ivet','Alba'].includes(s.nom);
+const genere=s=>esDona(s)?'una dona':'un home';
 
-/* ---------- Construcció de pistes candidates (totes certes per a la solució) ---------- */
-function construirPistes(S, rowSol, colSol, N, rooms, victimIdx, difKey){
-  const P=[];
-  const cell=(r,c)=>r*N+c;
-  const rn=idx=>rooms[idx][1];
-  const add=(t,dep,test,w)=>P.push({t,dep,test,w});
-  // L'assassí és qui ocupa l'habitació de la víctima: cap pista directa
-  // ha de poder pintar-lo allà (la seva columna només es dedueix).
-  const esKiller=i=>cell(rowSol[i],colSol[i])===victimIdx;
-  // Absolutes (sempre al pool: garanteixen unicitat assolible)
+/* ---------- Tipus de pistes ----------
+   Cada pista és una dada {k, i, j, m, r, c, x}: i/j/m = sospitosos, r = fila,
+   c = columna, x = habitació. Així el joc la pot escriure i també comprovar.
+   dep: de què depèn (files, columnes o totes dues). */
+const PISTES={
+  fila:   {dep:'row', t:(p,S)=>`${nomCap(S[p.i])} és a la fila ${p.r+1}.`, ok:(p,f)=>f[p.i]===p.r},
+  col:    {dep:'col', t:(p,S)=>`${nomCap(S[p.i])} és a la columna ${lletra(p.c)}.`, ok:(p,f,c)=>c[p.i]===p.c},
+  hab:    {dep:'both',t:(p,S,R)=>`${nomCap(S[p.i])} es troba a «${R[p.x][1]}».`, ok:(p,f,c,N)=>f[p.i]*N+c[p.i]===p.x},
+  mfila:  {dep:'row', t:(p,S,R)=>`${nomCap(S[p.i])} és a la mateixa fila que «${R[p.x][1]}».`, ok:(p,f,c,N)=>f[p.i]===Math.floor(p.x/N)},
+  mcol:   {dep:'col', t:(p,S,R)=>`${nomCap(S[p.i])} és a la mateixa columna que «${R[p.x][1]}».`, ok:(p,f,c,N)=>c[p.i]===p.x%N},
+  amunt:  {dep:'row', t:(p,S)=>`${nomCap(S[p.i])} és més amunt que ${nomMin(S[p.j])}.`, ok:(p,f)=>f[p.i]<f[p.j]},
+  esq:    {dep:'col', t:(p,S)=>`${nomCap(S[p.i])} és més a l'esquerra que ${nomMin(S[p.j])}.`, ok:(p,f,c)=>c[p.i]<c[p.j]},
+  sobre:  {dep:'row', t:(p,S)=>`${nomCap(S[p.i])} és a la fila de just a sobre ${deNom(S[p.j])}.`, ok:(p,f)=>f[p.j]===f[p.i]+1},
+  costat: {dep:'col', t:(p,S)=>`${nomCap(S[p.i])} és a la columna de just a l'esquerra ${deNom(S[p.j])}.`, ok:(p,f,c)=>c[p.j]===c[p.i]+1},
+  contF:  {dep:'row', t:(p,S)=>`${nomCap(S[p.i])} i ${nomMin(S[p.j])} són en files que es toquen.`, ok:(p,f)=>Math.abs(f[p.i]-f[p.j])===1},
+  contC:  {dep:'col', t:(p,S)=>`${nomCap(S[p.i])} i ${nomMin(S[p.j])} són en columnes que es toquen.`, ok:(p,f,c)=>Math.abs(c[p.i]-c[p.j])===1},
+  sepF:   {dep:'row', t:(p,S)=>`Entre la fila ${deNom(S[p.i])} i la ${deNom(S[p.j])} n'hi ha exactament una altra.`, ok:(p,f)=>Math.abs(f[p.i]-f[p.j])===2},
+  sepC:   {dep:'col', t:(p,S)=>`Entre la columna ${deNom(S[p.i])} i la ${deNom(S[p.j])} n'hi ha exactament una altra.`, ok:(p,f,c)=>Math.abs(c[p.i]-c[p.j])===2},
+  entreC: {dep:'col', t:(p,S)=>`Mirant les columnes, ${nomMin(S[p.i])} és entre ${nomMin(S[p.j])} i ${nomMin(S[p.m])}.`, ok:(p,f,c)=>(c[p.i]-c[p.j])*(c[p.i]-c[p.m])<0},
+  entreF: {dep:'row', t:(p,S)=>`Mirant les files, ${nomMin(S[p.i])} és entre ${nomMin(S[p.j])} i ${nomMin(S[p.m])}.`, ok:(p,f)=>(f[p.i]-f[p.j])*(f[p.i]-f[p.m])<0},
+  genF:   {dep:'row', t:(p,S)=>`Qui hi ha a la fila ${p.r+1} és ${p.g?'una dona':'un home'}.`, ok:(p,f,c,N,S)=>esDona(S[f.indexOf(p.r)])===p.g},
+  genC:   {dep:'col', t:(p,S)=>`Qui hi ha a la columna ${lletra(p.c)} és ${p.g?'una dona':'un home'}.`, ok:(p,f,c,N,S)=>esDona(S[c.indexOf(p.c)])===p.g},
+  unoF:   {dep:'row', t:(p,S)=>`A la fila ${p.r+1} hi ha ${nomMin(S[p.i])} o ${nomMin(S[p.j])}.`, ok:(p,f)=>f[p.i]===p.r||f[p.j]===p.r},
+  unoC:   {dep:'col', t:(p,S)=>`A la columna ${lletra(p.c)} hi ha ${nomMin(S[p.i])} o ${nomMin(S[p.j])}.`, ok:(p,f,c)=>c[p.i]===p.c||c[p.j]===p.c},
+  canto:  {dep:'both',t:(p,S)=>`${nomCap(S[p.i])} és en una de les quatre cantonades.`, ok:(p,f,c,N)=>(f[p.i]===0||f[p.i]===N-1)&&(c[p.i]===0||c[p.i]===N-1)},
+  vora:   {dep:'both',t:(p,S)=>`${nomCap(S[p.i])} és en una habitació de la vora.`, ok:(p,f,c,N)=>f[p.i]===0||f[p.i]===N-1||c[p.i]===0||c[p.i]===N-1},
+  dins:   {dep:'both',t:(p,S)=>`${nomCap(S[p.i])} no és en cap habitació de la vora.`, ok:(p,f,c,N)=>f[p.i]>0&&f[p.i]<N-1&&c[p.i]>0&&c[p.i]<N-1},
+  veina:  {dep:'both',t:(p,S,R)=>`${nomCap(S[p.i])} és en una habitació que fa paret amb «${R[p.x][1]}».`, ok:(p,f,c,N)=>Math.abs(f[p.i]-Math.floor(p.x/N))+Math.abs(c[p.i]-p.x%N)===1},
+  diag:   {dep:'both',t:(p,S)=>`${nomCap(S[p.i])} i ${nomMin(S[p.j])} són en habitacions que es toquen en diagonal.`, ok:(p,f,c)=>Math.abs(f[p.i]-f[p.j])===1&&Math.abs(c[p.i]-c[p.j])===1}
+};
+const DIRECTES=['fila','col','hab','mfila','mcol'];
+const compleix=(p,f,c,N,S)=>PISTES[p.k].ok(p,f,c,N,S);
+const textPista=(p,cas)=>typeof p==='string'?p:PISTES[p.k].t(p,cas.suspects,cas.rooms);
+
+/* ---------- Resolutor ----------
+   Una configuració = dues permutacions (fila i columna de cada sospitós).
+   Recorre totes les que compleixen les pistes i crida veu(f,c); si torna true, s'atura. */
+function recorre(N,S,clues,fixos,veu){
+  const perms=permutacions(N), per=d=>clues.filter(p=>PISTES[p.k].dep===d);
+  const rP=per('row'), cP=per('col'), bP=per('both'), fx=Object.keys(fixos||{}).map(Number);
+  const F=perms.filter(f=>fx.every(i=>f[i]===Math.floor(fixos[i]/N))&&rP.every(p=>compleix(p,f,null,N,S)));
+  const C=perms.filter(c=>fx.every(i=>c[i]===fixos[i]%N)&&cP.every(p=>compleix(p,null,c,N,S)));
+  for(const f of F)for(const c of C){ if(bP.every(p=>compleix(p,f,c,N,S))&&veu(f,c))return; }
+}
+function unica(N,S,clues){ let n=0; recorre(N,S,clues,null,()=>++n>1); return n===1; }
+
+/* ---------- Pistes certes per a una solució ---------- */
+function construirPistes(S,fs,cs,N,victimIdx){
+  const P=[], add=(k,o)=>P.push(Object.assign({k},o)), vf=Math.floor(victimIdx/N), vc=victimIdx%N;
+  const prova=(k,o)=>{ if(compleix(Object.assign({k},o),fs,cs,N,S))add(k,o); };
   for(let i=0;i<N;i++){
-    add(`${nomCap(S[i])} és ${filaText(rowSol[i],N)}.`,'row',(ro)=>ro[i]===rowSol[i],1);
-    if(!esKiller(i)) add(`${nomCap(S[i])} és ${colText(colSol[i],N)}.`,'col',(ro,co)=>co[i]===colSol[i],1);
-  }
-  // Relatives simples
-  for(let i=0;i<N;i++)for(let j=0;j<N;j++){ if(i===j)continue;
-    if(rowSol[i]<rowSol[j]) add(`${nomCap(S[i])} és en una fila més amunt que ${nomMin(S[j])}.`,'row',(ro)=>ro[i]<ro[j],2);
-    if(colSol[i]<colSol[j]) add(`${nomCap(S[i])} és més a l'esquerra que ${nomMin(S[j])}.`,'col',(ro,co)=>co[i]<co[j],2);
-    if(rowSol[j]===rowSol[i]+1) add(`${nomCap(S[i])} és just a la fila de sobre de ${nomMin(S[j])}.`,'row',(ro)=>ro[j]===ro[i]+1,2);
-    if(colSol[j]===colSol[i]+1) add(`${nomCap(S[i])} és just a la columna de l'esquerra de ${nomMin(S[j])}.`,'col',(ro,co)=>co[j]===co[i]+1,2);
-  }
-  // Habitació exacta (referència temàtica). No revelem l'habitació de la víctima.
-  for(let i=0;i<N;i++){ const idx=cell(rowSol[i],colSol[i]); if(idx===victimIdx)continue;
-    add(`${nomCap(S[i])} es troba a «${rn(idx)}».`,'both',(ro,co)=>ro[i]===rowSol[i]&&co[i]===colSol[i],2); }
-  // Mateixa fila / columna que una habitació coneguda
-  for(let i=0;i<N;i++){
-    for(let c=0;c<N;c++){ if(c===colSol[i])continue; const idx=cell(rowSol[i],c); if(idx===victimIdx)continue;
-      add(`${nomCap(S[i])} és a la mateixa fila que «${rn(idx)}».`,'row',(ro)=>ro[i]===rowSol[i],2); break; }
-    if(!esKiller(i)) for(let r=0;r<N;r++){ if(r===rowSol[i])continue; const idx=cell(r,colSol[i]); if(idx===victimIdx)continue;
-      add(`${nomCap(S[i])} és a la mateixa columna que «${rn(idx)}».`,'col',(ro,co)=>co[i]===colSol[i],2); break; }
-  }
-  if(difKey!=='facil'){
-    // Diagonals
-    for(let i=0;i<N;i++)for(let j=0;j<N;j++){ if(i===j)continue;
-      if(rowSol[i]<rowSol[j]&&colSol[i]<colSol[j]) add(`${nomCap(S[i])} és més amunt i més a l'esquerra que ${nomMin(S[j])}.`,'both',(ro,co)=>ro[i]<ro[j]&&co[i]<co[j],3);
-      if(rowSol[i]<rowSol[j]&&colSol[i]>colSol[j]) add(`${nomCap(S[i])} és més amunt i més a la dreta que ${nomMin(S[j])}.`,'both',(ro,co)=>ro[i]<ro[j]&&co[i]>co[j],3);
+    add('fila',{i,r:fs[i]}); add('col',{i,c:cs[i]});
+    const casa=fs[i]*N+cs[i]; if(casa!==victimIdx)add('hab',{i,x:casa});
+    prova('canto',{i}); prova('vora',{i}); prova('dins',{i});
+    for(let x=0;x<N*N;x++){ if(x===victimIdx||x===casa)continue; prova('mfila',{i,x}); prova('mcol',{i,x}); prova('veina',{i,x}); }
+    for(let j=0;j<N;j++){ if(i===j)continue;
+      ['amunt','esq','sobre','costat'].forEach(k=>prova(k,{i,j}));
+      if(i<j)['contF','contC','sepF','sepC','diag'].forEach(k=>prova(k,{i,j}));
+      const [a,b]=i<j?[i,j]:[j,i];
+      add('unoF',{i:a,j:b,r:fs[i]}); add('unoC',{i:a,j:b,c:cs[i]});
+      for(let m=j+1;m<N;m++)if(m!==i){ prova('entreF',{i,j,m}); prova('entreC',{i,j,m}); }
     }
-    // Cantonades
-    for(let i=0;i<N;i++){ if((rowSol[i]===0||rowSol[i]===N-1)&&(colSol[i]===0||colSol[i]===N-1))
-      add(`${nomCap(S[i])} és en una de les quatre cantonades de la sala.`,'both',(ro,co)=>(ro[i]===0||ro[i]===N-1)&&(co[i]===0||co[i]===N-1),3); }
-    // Entre (columnes)
-    for(let i=0;i<N;i++){ let L=-1,R=-1; for(let j=0;j<N;j++){ if(j===i)continue; if(colSol[j]<colSol[i]&&L<0)L=j; if(colSol[j]>colSol[i]&&R<0)R=j; }
-      if(L>=0&&R>=0) add(`Per columnes, ${nomMin(S[i])} és entre ${nomMin(S[L])} i ${nomMin(S[R])}.`,'col',(ro,co)=>Math.min(co[L],co[R])<co[i]&&co[i]<Math.max(co[L],co[R]),3); }
+    add('genF',{r:fs[i],g:esDona(S[i])}); add('genC',{c:cs[i],g:esDona(S[i])});
   }
-  // Negacions (farciment fàcil)
-  for(let i=0;i<N;i++){ const x=(rowSol[i]+1)%N; if(x!==rowSol[i]) add(`${nomCap(S[i])} NO és ${filaText(x,N)}.`,'row',(ro)=>ro[i]!==x,1); }
-  return P;
+  // REGLA DEL JOC: cap pista pot delatar l'assassí tota sola. Com que hi ha una sola
+  // persona per fila i per columna, saber qui és a la fila (o columna) de la víctima
+  // ja és saber qui és l'assassí: aquestes pistes es descarten.
+  const perms=permutacions(N);
+  return P.filter(p=>{ const d=PISTES[p.k].dep; if(d==='both')return true;
+    const qui=new Set();
+    for(const q of perms){ if(d==='row'?compleix(p,q,null,N,S):compleix(p,null,q,N,S))qui.add(q.indexOf(d==='row'?vf:vc)); if(qui.size>1)return true; }
+    return false; });
 }
 
 /* ---------- Generació d'un cas amb solució única ---------- */
-function generarCas(difKey, rng, isDaily){
-  const N=DIFS[difKey].N;
+function casBrut(difKey, rng, isDaily){
+  const D=DIFS[difKey], N=D.N;
   const scen=SCENARIS[Math.floor(rng()*SCENARIS.length)];
   const S=pick(scen.suspects,N,rng);
   const rooms=pick(scen.rooms,N*N,rng);
-  const rowSol=shuffleR(Array.from({length:N},(_,i)=>i),rng);
-  const colSol=shuffleR(Array.from({length:N},(_,i)=>i),rng);
+  const ident=Array.from({length:N},(_,i)=>i);
+  const rowSol=shuffleR(ident.slice(),rng), colSol=shuffleR(ident.slice(),rng);
   const killer=Math.floor(rng()*N);
   const victimIdx=rowSol[killer]*N+colSol[killer];
 
-  const pool=construirPistes(S,rowSol,colSol,N,rooms,victimIdx,difKey);
-  shuffleR(pool,rng);
+  // Barreja per tipus (no per pista) perquè surtin pistes variades
+  const perTipus={};
+  shuffleR(construirPistes(S,rowSol,colSol,N,victimIdx),rng).forEach(p=>(perTipus[p.k]=perTipus[p.k]||[]).push(p));
+  const tipus=Object.keys(perTipus), ordre=[], reserva=[];
+  const directes=shuffleR(DIRECTES.flatMap(k=>(perTipus[k]||[]).slice(0,2)),rng);
+  const vists=new Set();
+  while(directes.length&&ordre.length<D.directes){ const p=directes.pop(); if(!vists.has(p.i)){ vists.add(p.i); ordre.push(p); } }
+  for(let volta=0;volta<D.repetir;volta++)
+    shuffleR(tipus.filter(k=>!DIRECTES.includes(k)),rng).forEach(k=>{ const p=perTipus[k][volta]; if(p)ordre.push(p); });
+  tipus.forEach(k=>perTipus[k].forEach(p=>{ if(ordre.indexOf(p)<0)reserva.push(p); }));
+  shuffleR(reserva,rng);
 
-  // Selecciona pistes fins a unicitat
   let sel=[];
-  for(const c of pool){ if(comptaSolucions(N,sel,2)===1)break; sel.push(c); }
-  if(comptaSolucions(N,sel,2)!==1) sel=pool.slice();
-  // Poda redundants
-  let changed=true;
-  while(changed){ changed=false;
-    for(let i=0;i<sel.length;i++){ const w=sel.slice(0,i).concat(sel.slice(i+1));
-      if(comptaSolucions(N,w,2)===1){ sel=w; changed=true; break; } } }
-  // Fàcil: una mica de redundància amable
-  if(difKey==='facil'){ const extra=pool.filter(c=>sel.indexOf(c)<0&&c.w<=2); shuffleR(extra,rng); sel=sel.concat(extra.slice(0,2)); }
+  for(const p of ordre.concat(reserva)){ sel.push(p); if(sel.length>2&&unica(N,S,sel))break; }
+  // Poda les que no calen (una sola passada ja deixa el mínim)
+  shuffleR(sel.slice(),rng).forEach(p=>{ const w=sel.filter(q=>q!==p); if(unica(N,S,w))sel=w; });
+  // Fàcil: una pista de més, per amabilitat
+  if(difKey==='facil'){ const extra=ordre.find(p=>sel.indexOf(p)<0); if(extra)sel.push(extra); }
   shuffleR(sel,rng);
 
   const victima=pick(scen.victims,1,rng)[0];
   const weapon=pick(scen.weapons,1,rng)[0];
-  return { scenId:scen.id, titol:scen.titol, accent:scen.accent, difKey, N,
+  const confessio=pick(scen.confessions,1,rng)[0];
+  return { v:2, scenId:scen.id, titol:scen.titol, accent:scen.accent, difKey, N,
     rooms, rowSol, colSol, killer, victimIdx,
-    suspects:S, clues:sel.map(c=>c.t), victima, weapon, isDaily:!!isDaily };
+    suspects:S, clues:sel, victima, weapon, confessio, isDaily:!!isDaily };
+}
+
+// Un cas és just si en cap moment cal lligar més de D.lliga pistes alhora
+function liaMax(cas){
+  const pos={}; let mx=0;
+  for(let n=1;n<cas.N;n++){ const d=cercaDeduccio(cas,pos); mx=Math.max(mx,d.clues.length); pos[d.i]=cas.rowSol[d.i]*cas.N+cas.colSol[d.i]; }
+  return mx;
+}
+function generarCas(difKey, rng, isDaily){
+  const D=DIFS[difKey]; let millor=null, mn=99;
+  for(let n=0;n<D.intents;n++){
+    const cas=casBrut(difKey,rng,isDaily), l=liaMax(cas);
+    if(l<=D.lliga)return cas;
+    if(l<mn){ mn=l; millor=cas; }
+  }
+  return millor;
+}
+
+/* ---------- Pista raonada ----------
+   Busca el sospitós (mai l'assassí) que es pot situar combinant menys pistes,
+   a partir dels que ja hi ha ben posats. Torna {i, clues:[índexs]}. */
+function cercaDeduccio(cas,posats){
+  const N=cas.N, S=cas.suspects, totes=cas.clues.map((_,n)=>n);
+  const falten=[]; for(let i=0;i<N;i++)if(i!==cas.killer&&posats[i]==null)falten.push(i);
+  const forcats=ids=>{ let vius=falten.slice(); const on={};
+    recorre(N,S,ids.map(n=>cas.clues[n]),posats,(f,c)=>{ vius=vius.filter(i=>{ const x=f[i]*N+c[i]; if(on[i]==null)on[i]=x; return on[i]===x; }); return !vius.length; });
+    return vius; };
+  let r=forcats([]); if(r.length)return {i:r[0],clues:[]};
+  for(const a of totes){ r=forcats([a]); if(r.length)return {i:r[0],clues:[a]}; }
+  for(const a of totes)for(const b of totes)if(a<b){ r=forcats([a,b]); if(r.length)return {i:r[0],clues:[a,b]}; }
+  let millor=null;
+  for(const i of falten){ let ids=totes.slice();
+    for(const n of totes){ const w=ids.filter(q=>q!==n); if(forcats(w).includes(i))ids=w; }
+    if(!millor||ids.length<millor.clues.length)millor={i,clues:ids}; }
+  return millor;
 }
 
 /* ============================================================
    ESTAT I INTERFÍCIE
    ============================================================ */
-const G={ cas:null, placement:{}, sel:null, elapsed:0, timerId:null, running:false, so:true, pistes:0 };
-
+// placement: sospitós -> habitació · marques: sospitós -> habitacions descartades (✕) · fetes: pistes ratllades
+const G={ cas:null, placement:{}, marques:{}, fetes:[], hist:[], sel:null, mode:'posa', deduccio:null, dolenta:null,
+  elapsed:0, timerId:null, running:false, so:true, pistes:0 };
 const $=id=>document.getElementById(id);
 
 function so(freq,dur,type,vol){
   if(!G.so)return;
   try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
-    G._ac=G._ac||new AC(); const ac=G._ac; const o=ac.createOscillator(), g=ac.createGain();
+    G._ac=G._ac||new AC(); const ac=G._ac; if(ac.state==='suspended')ac.resume(); const o=ac.createOscillator(), g=ac.createGain();
     o.type=type||'sine'; o.frequency.value=freq; o.connect(g); g.connect(ac.destination);
     g.gain.setValueAtTime(vol||0.08,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+(dur||0.15));
     o.start(); o.stop(ac.currentTime+(dur||0.15)); }catch(e){}
 }
 function vibra(ms){ if(navigator.vibrate)try{navigator.vibrate(ms);}catch(e){} }
-function toast(msg,tipus){ const t=$('toast'); t.textContent=msg; t.className='show'+(tipus?' '+tipus:''); clearTimeout(G._toast); G._toast=setTimeout(()=>t.className='',2200); }
-
+function toast(msg,tipus){ const t=$('toast'); t.textContent=msg; t.className='show'+(tipus?' '+tipus:''); clearTimeout(G._toast); G._toast=setTimeout(()=>t.className='',Math.max(2400,msg.length*65)); }
 function toggleSo(){ G.so=!G.so; lsSet('murdoku_so',G.so); $('btn-so').textContent=G.so?'🔊':'🔇'; if(G.so)so(660,0.1); }
 
 /* ---------- Temporitzador ---------- */
 function tempsFmt(s){ const m=Math.floor(s/60), x=s%60; return (m<10?'0':'')+m+':'+(x<10?'0':'')+x; }
-function arrencaTimer(){ para=false; if(G.timerId)clearInterval(G.timerId); G.running=true;
+function arrencaTimer(){ if(G.timerId)clearInterval(G.timerId); G.running=true;
   $('timer').textContent=tempsFmt(G.elapsed);
-  G.timerId=setInterval(()=>{ if(document.hidden)return; G.elapsed++; $('timer').textContent=tempsFmt(G.elapsed); guarda(); },1000); }
+  G.timerId=setInterval(()=>{ if(document.hidden||$('modal-bg').classList.contains('show'))return; G.elapsed++; $('timer').textContent=tempsFmt(G.elapsed); if(G.elapsed%5===0)guarda(); },1000); }
 function paraTimer(){ G.running=false; if(G.timerId){clearInterval(G.timerId);G.timerId=null;} }
-let para=false;
+
+/* ---------- Utilitats de l'estat ---------- */
+const celCorrecta=i=>G.cas.rowSol[i]*G.cas.N+G.cas.colSol[i];
+const qui=idx=>{ const k=Object.keys(G.placement).find(k=>G.placement[k]===idx); return k==null?null:+k; };
+const posats=()=>Object.keys(G.placement).length;
+function desaPas(){ G.hist.push(JSON.stringify([G.placement,G.marques])); if(G.hist.length>60)G.hist.shift(); G.deduccio=null; G.dolenta=null; }
+
+// Noms llargs: per on es poden partir, perquè al mòbil es llegeixin sencers
+const TALLS='Salva|vides Sastre|ria Biblio|teca Restau|rant Bugade|ria Magat|zem Conser|geria Disco|teca Aparca|ment Habita|ció Perru|queria Bambo|lines Esceno|grafia Projec|ció Percus|sió Infer|meria salva|vides Calde|res Observa|tori Hiver|nacle Dormi|tori Vesti|dors Locomo|tora Carbo|nera Equi|patges Plata|forma Barbe|ria Foto|còpies Secre|taria Soter|rani Cafe|teria Timo|nera màqui|nes Campa|nar Passa|dís'.split(' ').map(w=>[w.replace('|',''),w.replace('|','\u00AD')]);
+const partit=nom=>TALLS.reduce((n,[a,b])=>n.replace(a,b),nom);
 
 /* ---------- Render ---------- */
 function render(){
   const c=G.cas; if(!c)return;
-  // dossier
-  const victRoom=c.rooms[c.victimIdx][1];
-  $('cas-badge').textContent=c.isDaily?'📅 Repte del dia':'Cas obert';
+  $('cas-badge').textContent=c.isDaily?'📅 Repte del dia':'Cas obert · '+DIFS[c.difKey].nom;
   $('cas-titol').textContent=c.titol;
-  const mort=c.victima.g==='m'?'mort':'morta';
-  $('cas-text').innerHTML=`Han trobat <b>${c.victima.n}</b> sense vida a <b>«${victRoom}»</b>. `+
-    `Hi havia <b>${c.N} sospitosos</b>, cadascun en una habitació diferent (un per fila i un per columna). `+
-    `L'assassí és qui comparteix habitació amb la víctima. Col·loca'ls tots seguint les pistes.`;
-  $('cas-arma').innerHTML=`🔪 Arma del crim: <b>${c.weapon}</b>`;
-  // botons dif
+  $('cas-text').innerHTML=`Han trobat <b>${c.victima.n}</b> sense vida a <b>«${c.rooms[c.victimIdx][1]}»</b>. Arma: <b>${c.weapon}</b>. `+
+    `Qui hi ha a la mateixa habitació?`;
   document.querySelectorAll('.controls [data-dif]').forEach(b=>b.classList.toggle('actiu', b.dataset.dif===c.difKey && !c.isDaily));
-  // board
-  const N=c.N, b=$('board');
-  b.className='board n'+N; b.style.gridTemplateColumns='repeat('+N+',1fr)';
-  b.innerHTML='';
-  const occ={}; // cellIdx -> suspectIndex
-  for(const k in G.placement) occ[G.placement[k]]=+k;
+  document.querySelector('.controls .diari').classList.toggle('actiu',!!c.isDaily);
+  renderBoard(); renderTray(); renderPistes(); renderRecords(); renderEines(); renderAjuda();
+}
+function renderBoard(){
+  const c=G.cas, N=c.N, b=$('board');
+  b.className='board n'+N; b.style.gridTemplateColumns='18px repeat('+N+',minmax(0,1fr))';
+  b.innerHTML='<span></span>'+Array.from({length:N},(_,k)=>`<span class="regla">${lletra(k)}</span>`).join('');
+  // files i columnes ocupades: per altres sospitosos (per enfosquir) i repetides (conflicte)
+  const fU=Array(N).fill(0), cU=Array(N).fill(0), fA=new Set(), cA=new Set();
+  for(const k in G.placement){ const x=G.placement[k], f=Math.floor(x/N), q=x%N; fU[f]++; cU[q]++; if(+k!==G.sel){ fA.add(f); cA.add(q); } }
+  const marques=G.sel!=null?(G.marques[G.sel]||[]):[];
   for(let idx=0;idx<N*N;idx++){
-    const r=Math.floor(idx/N), col=idx%N;
-    const d=document.createElement('div'); d.className='cel'+(idx===c.victimIdx?' victima':'');
-    d.dataset.idx=idx;
-    const room=c.rooms[idx];
-    d.innerHTML=`<div class="room-ic">${room[0]}</div><div class="room-nom">${room[1]}</div>`+
-      (idx===c.victimIdx?`<div class="cos">💀</div>`:'');
-    if(occ[idx]!=null){ const s=c.suspects[occ[idx]];
-      const av=document.createElement('div'); av.className='avatar'; av.style.background=s.color; av.textContent=s.nom[0];
-      d.appendChild(av); }
-    if(G.sel!=null){ /* destaca res */ }
+    const r=Math.floor(idx/N), col=idx%N, o=qui(idx), room=c.rooms[idx];
+    if(col===0){ const s=document.createElement('span'); s.className='regla'; s.textContent=r+1; b.appendChild(s); }
+    const d=document.createElement('button'); d.type='button'; d.dataset.idx=idx;
+    let k='cel'; if(idx===c.victimIdx)k+=' victima';
+    if(o!=null&&(fU[r]>1||cU[col]>1))k+=' conflicte';
+    if(G.sel!=null&&o==null&&(fA.has(r)||cA.has(col)))k+=' fora';
+    if(o!=null&&o===G.sel)k+=' triada';
+    if(G._flash===idx)k+=' correcte-flash';
+    d.className=k;
+    d.innerHTML=`<span class="room-ic">${room[0]}</span><span class="room-nom">${partit(room[1])}</span>`+
+      (idx===c.victimIdx?'<span class="cos">💀</span>':'')+
+      (marques.includes(idx)?'<span class="creu">✕</span>':'')+
+      (o!=null?`<span class="avatar" style="background:${c.suspects[o].color}">${c.suspects[o].nom[0]}</span>`:'');
+    d.setAttribute('aria-label',`${room[1]}, fila ${r+1}, columna ${lletra(col)}`+(idx===c.victimIdx?', hi ha la víctima':'')+(o!=null?', '+nomMin(c.suspects[o]):'')+(marques.includes(idx)?', descartada':''));
     d.onclick=()=>clicCella(idx);
     b.appendChild(d);
   }
-  updateConflictes();
-  renderTray();
-  renderPistes();
-  renderRecords();
 }
 function renderTray(){
   const c=G.cas, t=$('tray'); t.innerHTML='';
   c.suspects.forEach((s,i)=>{
-    const colocat=G.placement[i]!=null;
-    const el=document.createElement('button'); el.className='chip'+(G.sel===i?' sel':'')+(colocat?' colocat':'');
+    const el=document.createElement('button'); el.type='button';
+    el.className='chip'+(G.sel===i?' sel':'')+(G.placement[i]!=null?' colocat':'');
+    el.setAttribute('aria-pressed',G.sel===i);
     el.innerHTML=`<span class="av" style="background:${s.color}">${s.nom[0]}</span><span class="em">${s.emoji}</span><span class="nom">${nomCap(s)}</span>`;
     el.onclick=()=>clicSospitos(i);
     t.appendChild(el);
   });
+  const s=G.sel!=null?c.suspects[G.sel]:null;
+  $('tray-hint').textContent = !s ? "Tria'n un" : G.mode==='creu' ? 'Toca on '+nomMin(s)+' NO pot ser' : 'Toca on poses '+nomMin(s);
 }
 function renderPistes(){
   const c=G.cas, ol=$('clues'); ol.innerHTML='';
-  c.clues.forEach((txt,i)=>{
-    const li=document.createElement('li');
-    li.innerHTML=`<span class="num">${i+1}</span><span>${txt}</span>`;
-    ol.appendChild(li);
+  c.clues.forEach((p,n)=>{
+    const li=document.createElement('li'), b=document.createElement('button'); b.type='button';
+    b.className=(G.fetes.includes(n)?'feta':'')+(G.deduccio&&G.deduccio.clues.includes(n)?' mira':'')+(G.dolenta===n?' dolenta':'');
+    b.setAttribute('aria-pressed',G.fetes.includes(n));
+    b.innerHTML=`<span class="num">${n+1}</span><span class="txt">${textPista(p,c)}</span>`;
+    b.onclick=()=>{ G.fetes=G.fetes.includes(n)?G.fetes.filter(x=>x!==n):G.fetes.concat(n); so(480,0.04,'triangle'); renderPistes(); guarda(); };
+    li.appendChild(b); ol.appendChild(li);
   });
 }
+const RANGS=[[0,'🔎','Lupa nova'],[5,'👃','Nas fi'],[15,'🦅','Ull d\'àguila'],[30,'🦉','Ment de mussol'],[60,'🐘','Memòria d\'elefant'],[100,'👑','Llegenda']];
+function totalResolts(){ return Object.values(lsGet('murdoku_records',{})).reduce((a,r)=>a+(r.solved||0),0); }
+const rang=n=>RANGS.filter(r=>n>=r[0]).pop();
 function renderRecords(){
-  const rec=lsGet('murdoku_records',{}), diari=lsGet('murdoku_diari',{});
-  const cur=rec[G.cas.difKey]||{};
-  const wrap=$('records');
-  wrap.innerHTML=
-    `<div class="rec-card"><div class="n">${cur.best?tempsFmt(cur.best):'—'}</div><div class="l">Millor ${DIFS[G.cas.difKey].nom}</div></div>`+
-    `<div class="rec-card"><div class="n">${cur.solved||0}</div><div class="l">Resolts ${DIFS[G.cas.difKey].nom}</div></div>`+
-    `<div class="rec-card"><div class="n">${diari.ratxa||0} 🔥</div><div class="l">Ratxa diària</div></div>`;
+  const rec=lsGet('murdoku_records',{}), diari=lsGet('murdoku_diari',{}), cur=rec[G.cas.difKey]||{}, nom=DIFS[G.cas.difKey].nom;
+  const ratxa=[dataAvui(),dataAhir()].includes(diari.data)?diari.ratxa||0:0, tot=totalResolts(), r=rang(tot), seg=RANGS.find(x=>x[0]>tot);
+  $('records').innerHTML=
+    `<div class="rec-card"><div class="n">${cur.best?tempsFmt(cur.best):'—'}</div><div class="l">Millor ${nom}</div></div>`+
+    `<div class="rec-card"><div class="n">${cur.solved||0}</div><div class="l">Resolts ${nom}</div></div>`+
+    `<div class="rec-card"><div class="n">${ratxa} 🔥</div><div class="l">Ratxa diària</div></div>`+
+    `<div class="rec-card ample"><div class="n">${r[1]} ${r[2]}</div><div class="l">${tot} ${tot===1?'cas resolt':'casos resolts'}${seg?` · ${seg[2]} als ${seg[0]}`:''}</div></div>`;
 }
-
-function updateConflictes(){
-  const c=G.cas, N=c.N;
-  const rowUse={}, colUse={};
-  for(const k in G.placement){ const idx=G.placement[k]; const r=Math.floor(idx/N), col=idx%N;
-    (rowUse[r]=rowUse[r]||[]).push(idx); (colUse[col]=colUse[col]||[]).push(idx); }
-  document.querySelectorAll('.cel').forEach(cel=>{
-    const idx=+cel.dataset.idx, r=Math.floor(idx/N), col=idx%N;
-    const occupada=Object.values(G.placement).indexOf(idx)>=0;
-    const conf=occupada && ((rowUse[r]&&rowUse[r].length>1)||(colUse[col]&&colUse[col].length>1));
-    cel.classList.toggle('conflicte',!!conf);
-  });
+function renderEines(){
+  $('b-creu').classList.toggle('on',G.mode==='creu'); $('b-creu').setAttribute('aria-pressed',G.mode==='creu');
+  $('b-desfes').disabled=!G.hist.length||!!G._guanyat;
+  $('b-pista').classList.toggle('pend',!!G.deduccio);
+  $('b-pista').textContent=G.deduccio?"💡 Posa'l":'💡 Pista';
 }
+function renderAjuda(){
+  const a=$('ajuda-joc'), c=G.cas, d=G.deduccio; let h='';
+  const cita=n=>`<p><b>${n+1}.</b> ${textPista(c.clues[n],c)}</p>`;
+  if(G.dolenta!=null)h='<p>🧐 Aquesta pista no es compleix:</p>'+cita(G.dolenta);
+  else if(d){ const nom=nomMin(c.suspects[d.i]);
+    h=(c.v!==2?`<p>💡 Mira on pot anar <b>${nom}</b>.</p>`:!d.clues.length?`<p>💡 Amb els que ja tens posats, només queda un lloc per a <b>${nom}</b>.</p>`:
+      `<p>💡 Ja es pot saber on és <b>${nom}</b>${posats()?', amb els que ja tens posats i':' amb'} ${d.clues.length===1?'aquesta pista':'aquestes pistes'}:</p>`)+d.clues.map(cita).join(''); }
+  a.innerHTML=h; a.className=h?'show'+(G.dolenta!=null?' err':''):'';
+}
+function refresca(){ renderAjuda();  renderBoard(); renderTray(); renderPistes(); renderEines(); }
 
 /* ---------- Interacció ---------- */
-function clicSospitos(i){ G.sel=(G.sel===i?null:i); renderTray(); actualitzaHint(); }
-function actualitzaHint(){
-  $('tray-hint').textContent = G.sel!=null ? 'Ara toca una habitació per col·locar-hi '+nomCap(G.cas.suspects[G.sel]) : "Tria'n un i toca una habitació";
-}
+function clicSospitos(i){ if(G._guanyat)return; G.sel=(G.sel===i?null:i); refresca(); }
+function canviaMode(){ if(G._guanyat)return; G.mode=G.mode==='creu'?'posa':'creu'; if(G.mode==='creu'&&G.sel==null)toast('Tria un sospitós i marca amb ✕ on no pot ser.'); refresca(); }
 function clicCella(idx){
-  const c=G.cas;
-  const ocupantActual=Object.keys(G.placement).find(k=>G.placement[k]===idx);
+  if(G._guanyat)return;
+  const o=qui(idx);
   if(G.sel==null){
-    if(ocupantActual!=null){ G.sel=+ocupantActual; renderTray(); actualitzaHint(); so(520,0.06); }
+    if(o!=null){ G.sel=o; so(520,0.06); refresca(); }
+    else toast('Primer tria un sospitós.');
     return;
   }
-  // Si el sospitós seleccionat ja és aquí -> recull
-  if(G.placement[G.sel]===idx){ delete G.placement[G.sel]; so(400,0.07,'sine'); }
-  else{
-    // desplaça l'ocupant previ (si n'hi ha)
-    if(ocupantActual!=null) delete G.placement[ocupantActual];
-    G.placement[G.sel]=idx; so(660,0.07,'triangle');
+  if(G.mode==='creu'){
+    if(G.placement[G.sel]===idx)return toast('Ja l\'hi has posat. Treu-lo abans de descartar l\'habitació.');
+    desaPas();
+    const m=G.marques[G.sel]||[]; G.marques[G.sel]=m.includes(idx)?m.filter(x=>x!==idx):m.concat(idx);
+    so(m.includes(idx)?400:300,0.05,'triangle'); refresca(); guarda(); return;
   }
-  G.sel=null;
-  vibra(12);
-  render(); actualitzaHint(); guarda();
-  comprovaVictoria();
+  desaPas();
+  if(G.placement[G.sel]===idx){ delete G.placement[G.sel]; so(400,0.07); }
+  else{ if(o!=null)delete G.placement[o]; G.placement[G.sel]=idx; so(660,0.07,'triangle'); }
+  G.sel=null; vibra(12); refresca(); guarda();
+  if(esSolucio())guanyar();
+  else if(posats()===G.cas.N)toast('Ja hi són tots, però alguna cosa no quadra. Repassa les pistes. 🤔','err');
 }
-
+function desfes(){
+  if(!G.hist.length||G._guanyat)return;
+  [G.placement,G.marques]=JSON.parse(G.hist.pop());
+  G.sel=null; G.deduccio=null; G.dolenta=null; so(300,0.07); refresca(); guarda();
+}
 function treuTot(){
-  if(Object.keys(G.placement).length===0)return;
-  G.placement={}; G.sel=null; render(); actualitzaHint(); guarda(); so(300,0.12,'sawtooth');
+  if(G._guanyat||(!posats()&&!Object.values(G.marques).some(m=>m.length)))return;
+  desaPas(); G.placement={}; G.marques={}; G.sel=null; refresca(); guarda(); so(300,0.12,'sawtooth');
+  toast('Tauler net. Si ha estat sense voler, toca Desfés.');
 }
 
+/* ---------- Pista ----------
+   REGLA: mai no pot dir qui és l'assassí. */
+function pistaIncomplerta(){
+  const c=G.cas, N=c.N, f=[], q=[];
+  for(let i=0;i<N;i++){ const x=G.placement[i]; f.push(x==null?-1:Math.floor(x/N)); q.push(x==null?-1:x%N); }
+  return c.clues.findIndex(p=>{
+    if(typeof p==='string')return false;
+    if(p.k==='genF'){ if(f.indexOf(p.r)<0)return false; }
+    else if(p.k==='genC'){ if(q.indexOf(p.c)<0)return false; }
+    else if([p.i,p.j,p.m].some(i=>i!=null&&G.placement[i]==null))return false;
+    return !compleix(p,f,q,N,c.suspects);
+  });
+}
 function donaPista(){
-  const c=G.cas;
-  const celCorrecta=i=>c.rowSol[i]*c.N+c.colSol[i];
-  // 1) Si hi ha algú mal col·locat, l'assenyala (sense dir on hauria d'anar)
-  const mals=[];
-  for(let i=0;i<c.N;i++){ if(G.placement[i]!=null && G.placement[i]!==celCorrecta(i)) mals.push(i); }
-  if(mals.length>0){
-    const i=mals[Math.floor(Math.random()*mals.length)];
-    const cel=document.querySelector('.cel[data-idx="'+G.placement[i]+'"]');
-    if(cel){ cel.classList.add('conflicte'); setTimeout(updateConflictes,1000); }
-    G.pistes=(G.pistes||0)+1;
-    toast('🧐 '+nomCap(c.suspects[i])+' no és on l\'has posat...');
-    so(330,0.12); guarda();
+  const c=G.cas; if(G._guanyat)return;
+  // Segon toc: posa el sospitós explicat
+  if(G.deduccio){
+    const i=G.deduccio.i, idx=celCorrecta(i), o=qui(idx);
+    desaPas(); if(o!=null)delete G.placement[o];
+    G.placement[i]=idx; G.sel=null; so(880,0.1,'triangle');
+    G._flash=idx; setTimeout(()=>{G._flash=null;},700);
+    refresca(); guarda(); toast(nomCap(c.suspects[i])+' era a «'+c.rooms[idx][1]+'».');
+    if(esSolucio())guanyar();
     return;
   }
-  // 2) Revela l'habitació d'un sospitós que MAI és l'assassí:
-  //    així la pista no delata qui comparteix habitació amb la víctima.
-  const cands=[];
-  for(let i=0;i<c.N;i++){ if(i===c.killer)continue; if(G.placement[i]!==celCorrecta(i))cands.push(i); }
-  if(cands.length===0){
-    if(G.placement[c.killer]===celCorrecta(c.killer)){ toast('Ja ho tens tot ben col·locat! 🎉'); }
-    else{ toast('🕵️ L\'últim pas és teu, detectiu: dedueix on és l\'assassí!'); so(330,0.12); }
-    return;
+  const mals=[], bons={}; let falten=0;
+  for(let i=0;i<c.N;i++){ const x=G.placement[i]; if(x==null){ if(i!==c.killer)falten++; } else if(x===celCorrecta(i))bons[i]=x; else mals.push(i); }
+  if(!mals.length&&!falten){ toast('🕵️ L\'últim pas és teu: només queda una habitació!'); so(330,0.12); return; }
+  G.pistes++;
+  // 1) Alguna cosa mal posada: ensenya la pista que no es compleix
+  if(mals.length){
+    const n=pistaIncomplerta(); so(330,0.12);
+    if(n>=0){ G.dolenta=n; G.fetes=G.fetes.filter(x=>x!==n); }
+    else toast('🧐 '+nomCap(c.suspects[mals[Math.floor(Math.random()*mals.length)]])+' no és on l\'has posat.','err');
+    refresca(); guarda(); return;
   }
-  const i=cands[Math.floor(Math.random()*cands.length)];
-  const idx=celCorrecta(i);
-  // treu qui hi hagués
-  const prev=Object.keys(G.placement).find(k=>G.placement[k]===idx); if(prev!=null)delete G.placement[prev];
-  G.placement[i]=idx; G.sel=null; G.pistes=(G.pistes||0)+1;
-  render(); guarda(); so(880,0.1,'triangle');
-  const cel=document.querySelector('.cel[data-idx="'+idx+'"]'); if(cel){cel.classList.add('correcte-flash'); setTimeout(()=>cel.classList.remove('correcte-flash'),700);}
-  toast('💡 Pista: '+nomCap(c.suspects[i])+' va a «'+c.rooms[idx][1]+'»');
-  comprovaVictoria();
+  // 2) Qui es pot situar ara, i amb quines pistes (els casos antics no porten pistes comprovables)
+  const d=c.v===2?cercaDeduccio(c,bons):{i:[...Array(c.N).keys()].find(i=>i!==c.killer&&G.placement[i]==null),clues:[]};
+  G.deduccio=d; G.sel=d.i; G.mode='posa'; so(700,0.1,'triangle');
+  refresca(); guarda();
 }
 
-function esSolucio(){
-  const c=G.cas;
-  if(Object.keys(G.placement).length!==c.N)return false;
-  for(let i=0;i<c.N;i++){ if(G.placement[i]!==c.rowSol[i]*c.N+c.colSol[i])return false; }
-  return true;
-}
+function esSolucio(){ const N=G.cas.N; if(posats()!==N)return false; for(let i=0;i<N;i++)if(G.placement[i]!==celCorrecta(i))return false; return true; }
 function comprova(){
-  const c=G.cas, posats=Object.keys(G.placement).length;
-  if(posats<c.N){ toast('Encara et falten '+(c.N-posats)+' sospitós(os) per col·locar.'); so(300,0.12,'sawtooth'); return; }
-  if(esSolucio()){ guanyar(); return; }
-  let bons=0;
-  for(let i=0;i<c.N;i++){ if(G.placement[i]===c.rowSol[i]*c.N+c.colSol[i])bons++; }
-  if(bons===0) toast('Cap sospitós és al lloc correcte. Torna a repassar les pistes. 🤔','err');
-  else toast('En tens '+bons+' de '+c.N+' ben col·locats, però alguna cosa no encaixa. 🤔','err');
-  so(200,0.18,'sawtooth'); vibra([20,40,20]);
+  if(G._guanyat)return;
+  const c=G.cas, n=posats();
+  if(!n){ toast('Encara no has posat ningú.'); return; }
+  let bons=0; for(let i=0;i<c.N;i++)if(G.placement[i]===celCorrecta(i))bons++;
+  if(bons===n){ toast(n===1?'Vas bé: és al seu lloc. 👍':'Vas bé: tots '+n+' són al seu lloc. 👍','bo'); so(660,0.1,'triangle'); }
+  else{ toast(bons===0?'Cap dels que has posat no és al seu lloc. 🤔':'N\'hi ha '+bons+' de '+n+' ben posats. 🤔','err'); so(200,0.18,'sawtooth'); vibra([20,40,20]); }
 }
-function comprovaVictoria(){ if(esSolucio())guanyar(); }
 
 function guanyar(){
-  if(G._guanyat)return; G._guanyat=true;
-  paraTimer();
-  const c=G.cas;
-  const idx=c.rowSol[c.killer]*c.N+c.colSol[c.killer];
-  const celKiller=document.querySelector('.cel[data-idx="'+idx+'"]'); if(celKiller)celKiller.classList.add('correcte-flash');
+  if(G._guanyat)return; G._guanyat=true; paraTimer();
+  const c=G.cas, idx=c.victimIdx, k=c.suspects[c.killer];
+  G.deduccio=null; G.dolenta=null; G._flash=idx; refresca(); G._flash=null;
   so(660,0.12,'triangle'); setTimeout(()=>so(880,0.12,'triangle'),130); setTimeout(()=>so(1180,0.2,'triangle'),260);
   vibra([30,50,30,50,80]); confeti();
-  // rècords
-  let novaRatxa=null, nouBest=false;
-  const rec=lsGet('murdoku_records',{}); const cur=rec[c.difKey]||{best:null,solved:0};
+  const rangAbans=rang(totalResolts());
+  const rec=lsGet('murdoku_records',{}), cur=rec[c.difKey]||{best:null,solved:0}; let extra='';
   cur.solved=(cur.solved||0)+1;
-  if(cur.best==null||G.elapsed<cur.best){ cur.best=G.elapsed; nouBest=true; }
+  if(!G.pistes&&(cur.best==null||G.elapsed<cur.best)){ cur.best=G.elapsed; extra+=`<p>🏅 <b>Nou rècord de temps</b> en nivell ${DIFS[c.difKey].nom}!</p>`; }
   rec[c.difKey]=cur; lsSet('murdoku_records',rec);
   if(c.isDaily){
-    const diari=lsGet('murdoku_diari',{}); const avui=dataAvui();
-    if(diari.data!==avui){
-      diari.ratxa = (diari.data===dataAhir()) ? (diari.ratxa||0)+1 : 1;
-      diari.data=avui; diari.fet=true; if(diari.best==null||G.elapsed<diari.best)diari.best=G.elapsed;
-      lsSet('murdoku_diari',diari); novaRatxa=diari.ratxa;
-    } else novaRatxa=diari.ratxa;
+    const d=lsGet('murdoku_diari',{}), avui=dataAvui();
+    if(d.data!==avui&&(!c.dia||c.dia===avui)){ d.ratxa=d.data===dataAhir()?(d.ratxa||0)+1:1; d.data=avui; d.fet=true; if(d.best==null||G.elapsed<d.best)d.best=G.elapsed; lsSet('murdoku_diari',d); }
+    extra+=`<p>Ratxa del repte diari: <b>${d.ratxa||0} ${d.ratxa===1?'dia':'dies'} 🔥</b></p>`;
   }
-  lsDel('murdoku_partida');
-  const k=c.suspects[c.killer];
-  let extra='';
-  if(c.isDaily) extra=`<p>Ratxa del repte diari: <b>${novaRatxa} dia(es) seguits 🔥</b></p>`;
-  else if(nouBest) extra=`<p>🏅 <b>Nou rècord de temps</b> en nivell ${DIFS[c.difKey].nom}!</p>`;
+  const r=rang(totalResolts()); if(r!==rangAbans)extra+=`<p>${r[1]} Has pujat de categoria: <b>${r[2]}</b>!</p>`;
+  lsDel('murdoku_partida'); renderRecords();
   obreModal(`
     <div class="big">🕵️‍♂️</div>
     <h3>Cas resolt!</h3>
-    <div class="assassi">🔪 L'assassí és <b>${nomCap(k)}</b>,<br>enxampat a «${c.rooms[idx][1]}» amb ${c.weapon}.</div>
+    <div class="assassi">${k.emoji} Ha estat <b>${nomMin(k)}</b>, a «${c.rooms[idx][1]}», amb ${c.weapon}.</div>
+    ${c.confessio?`<p class="confessio">«${c.confessio}»</p>`:''}
     <div class="stats">
       <div><div class="n">${tempsFmt(G.elapsed)}</div><div class="l">Temps</div></div>
-      <div><div class="n">${c.clues.length}</div><div class="l">Pistes</div></div>
-      <div><div class="n">${G.pistes||0}</div><div class="l">Ajudes</div></div>
+      <div><div class="n">${G.pistes||'Cap'}</div><div class="l">${G.pistes===1?'Ajuda':'Ajudes'}</div></div>
     </div>
     ${extra}
-    <button onclick="tancaModal();casNou()">🔄 Un altre cas</button>
-    <button class="sec" onclick="tancaModal()">Tancar</button>
-  `);
+    <button onclick="tancaModal();casNou()">Un altre cas</button>
+    <button class="sec" onclick="tancaModal()">Mira el tauler</button>`);
 }
 
 /* ---------- Confeti ---------- */
 function confeti(){ const ems=['🎉','🔎','🕵️','✨','🔦','📌']; for(let i=0;i<26;i++){ const s=document.createElement('div'); s.className='confetti'; s.textContent=ems[i%ems.length]; s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(1.6+Math.random()*1.4)+'s'; s.style.animationDelay=(Math.random()*0.4)+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),3400); } }
 
 /* ---------- Modal ---------- */
-function obreModal(html){ $('modal').innerHTML=html; $('modal-bg').classList.add('show'); }
+function obreModal(html){ $('modal').innerHTML=html; $('modal-bg').classList.add('show'); const b=$('modal').querySelector('button'); if(b)b.focus({preventScroll:true}); }
 function tancaModal(){ $('modal-bg').classList.remove('show'); }
 $('modal-bg').addEventListener('click',e=>{ if(e.target===$('modal-bg'))tancaModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')tancaModal(); });
 function obreAjuda(){
   obreModal(`
-    <div class="big">🔪</div>
     <h3>Com es juga al Murdoku</h3>
     <ul class="ajuda-txt">
-      <li>Hi ha una víctima en una habitació marcada amb 💀 i uns quants sospitosos.</li>
-      <li>Cada sospitós ocupa una habitació: <b>un per cada fila i un per cada columna</b> (com un sudoku).</li>
-      <li>Toca un <b>sospitós</b> i després l'<b>habitació</b> on el vols posar. Si dos comparteixen fila o columna, es marquen en <b>vermell</b>.</li>
-      <li>Fes servir les <b>pistes</b> per deduir on va cadascú. Sempre hi ha una única solució possible.</li>
-      <li>Si t'encalles, el botó <b>💡 Pista</b> t'ajuda una mica, però <b>mai no et dirà qui és l'assassí</b>: descobrir-lo és cosa teva.</li>
-      <li>L'<b>assassí</b> és qui acaba a l'habitació de la víctima. Col·loca'ls tots correctament per resoldre el cas!</li>
+      <li>A cada <b>fila</b> i a cada <b>columna</b> hi ha <b>un sol sospitós</b>, com en un sudoku.</li>
+      <li>Qui comparteix habitació amb la víctima 💀 és l'assassí.</li>
+      <li>Toca un <b>sospitós</b> i després l'<b>habitació</b>. Les caselles que ja no li van bé s'enfosqueixen.</li>
+      <li><b>✕ Descarta</b>: marca on un sospitós <b>no</b> pot ser. Les creus es veuen quan el tens triat.</li>
+      <li>Toca una <b>pista</b> per ratllar-la quan ja l'hagis fet servir.</li>
+      <li><b>💡 Pista</b>: primer et diu <b>quines pistes combinar</b>. Si la tornes a tocar, col·loca el sospitós. Mai no et dirà qui és l'assassí.</li>
+      <li>Només hi ha una solució possible. Els rècords de temps compten sense ajudes.</li>
     </ul>
-    <button onclick="tancaModal()">Entesos</button>
-  `);
+    <button onclick="tancaModal()">Entesos</button>`);
 }
 
 /* ---------- Data / persistència ---------- */
 function dataAvui(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
-function dataAhir(){ const d=new Date(Date.now()-86400000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dataAhir(){ const d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
 function seedData(){ const d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
-
-function guarda(){ if(G._guanyat||!G.cas)return; lsSet('murdoku_partida',{cas:G.cas, placement:G.placement, elapsed:G.elapsed, pistes:G.pistes}); }
-function restaura(){
-  const p=lsGet('murdoku_partida',null); if(!p||!p.cas)return false;
-  G.cas=p.cas; G.placement=p.placement||{}; G.elapsed=p.elapsed||0; G.pistes=p.pistes||0; G._guanyat=false; G.sel=null;
-  render(); actualitzaHint(); arrencaTimer(); return true;
+function guarda(){ if(G._guanyat||!G.cas)return; lsSet('murdoku_partida',{cas:G.cas, placement:G.placement, marques:G.marques, fetes:G.fetes, hist:G.hist, elapsed:G.elapsed, pistes:G.pistes}); }
+function comenca(p){
+  paraTimer();
+  Object.assign(G,{cas:p.cas, placement:p.placement||{}, marques:p.marques||{}, fetes:p.fetes||[], hist:p.hist||[], elapsed:p.elapsed||0, pistes:p.pistes||0,
+    sel:null, mode:'posa', deduccio:null, dolenta:null, _flash:null, _guanyat:false});
+  render(); arrencaTimer(); guarda();
 }
+function restaura(){ const p=lsGet('murdoku_partida',null); if(!p||!p.cas)return false; comenca(p); return true; }
 
 /* ---------- Iniciar casos ---------- */
-function novaPartida(cas){
-  paraTimer(); G.cas=cas; G.placement={}; G.sel=null; G.elapsed=0; G.pistes=0; G._guanyat=false;
-  render(); actualitzaHint(); arrencaTimer(); guarda();
-}
 let difActual='mitja';
-function triaDif(dif){ difActual=dif; comencaAmbConfirmacio(()=>novaPartida(generarCas(dif, mulberry32((Math.random()*4294967296)>>>0), false))); }
-function casNou(){ const dif=(G.cas&&!G.cas.isDaily)?G.cas.difKey:difActual; comencaAmbConfirmacio(()=>novaPartida(generarCas(dif, mulberry32((Math.random()*4294967296)>>>0), false))); }
+const casAtzar=dif=>comenca({cas:generarCas(dif, mulberry32((Math.random()*4294967296)>>>0), false)});
+function triaDif(dif){ difActual=dif; ambConfirmacio(()=>casAtzar(dif)); }
+function casNou(){ const dif=(G.cas&&!G.cas.isDaily)?G.cas.difKey:difActual; ambConfirmacio(()=>casAtzar(dif)); }
+function casDiari(){ const cas=generarCas('mitja', mulberry32(seedData()), true); cas.dia=dataAvui(); comenca({cas}); }
 function jugaDiari(){
   const diari=lsGet('murdoku_diari',{});
-  const genera=()=>novaPartida(generarCas('mitja', mulberry32(seedData()), true));
   if(diari.data===dataAvui() && diari.fet){
-    obreModal(`<div class="big">📅</div><h3>Repte del dia</h3><p>Ja l'has resolt avui! Ratxa actual: <b>${diari.ratxa||0} 🔥</b></p><p>Vols tornar-lo a jugar (no compta per la ratxa)?</p><button onclick="tancaModal();(${genera.toString()})()">Tornar a jugar</button><button class="sec" onclick="tancaModal()">Deixar-ho estar</button>`);
-    return;
-  }
-  comencaAmbConfirmacio(genera);
+    obreModal(`<div class="big">📅</div><h3>El d'avui ja el tens resolt</h3><p>Ratxa: <b>${diari.ratxa||0} 🔥</b>. Demà hi haurà un cas nou.</p><button onclick="tancaModal();ambConfirmacio(casDiari)">Torna'l a jugar</button><button class="sec" onclick="tancaModal()">Deixa-ho estar</button>`);
+  } else ambConfirmacio(casDiari);
 }
-function comencaAmbConfirmacio(fn){
-  const enJoc = G.cas && !G._guanyat && Object.keys(G.placement).length>0;
-  if(enJoc){
-    obreModal(`<div class="big">⚠️</div><h3>Descartar el cas actual?</h3><p>Tens un cas a mig resoldre. Si en comences un de nou, perdràs el progrés d'aquest.</p><button onclick="tancaModal();window._contFn&&window._contFn()">Sí, cas nou</button><button class="sec" onclick="tancaModal()">Continuar l'actual</button>`);
-    window._contFn=fn;
+function ambConfirmacio(fn){
+  if(G.cas && !G._guanyat && G.hist.length){
+    G._cont=fn;
+    obreModal(`<div class="big">🗂️</div><h3>Arxivem aquest cas?</h3><p>El tens a mig resoldre. Si en comences un altre, es perdrà.</p><button onclick="tancaModal();G._cont()">Sí, un cas nou</button><button class="sec" onclick="tancaModal()">Continua aquest</button>`);
   } else fn();
 }
 
 /* ---------- Arrencada ---------- */
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden && G.cas && !G._guanyat && !G.running) arrencaTimer(); });
-window.addEventListener('load',()=>{
-  G.so=lsGet('murdoku_so',true); $('btn-so').textContent=G.so?'🔊':'🔇';
-  if(!restaura()){ novaPartida(generarCas('mitja', mulberry32((Math.random()*4294967296)>>>0), false)); }
-});
+document.addEventListener('visibilitychange',()=>{ if(document.hidden)guarda(); });
+G.so=lsGet('murdoku_so',true); $('btn-so').textContent=G.so?'🔊':'🔇';
+if(!restaura())casAtzar('mitja');
 </script>
 <script data-goatcounter="https://gobo26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/gobo26/assets/racons.js" data-mode="mini" defer></script>

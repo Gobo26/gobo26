@@ -2,318 +2,99 @@
 <html lang="ca">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gobo26 - Sudoku</title>
-<meta name="description" content="Sudoku gratuït de Gobo26 amb diversos nivells de dificultat per entrenar lògica i concentració.">
+<meta name="description" content="Sudoku gratuït de Gobo26: solució única garantida, tres nivells, repte del dia i pistes que expliquen el raonament.">
 <meta name="theme-color" content="#1e293b">
     <style>
         :root {
-            --bg:         #f1f5f9;
-            --board-bg:   #ffffff;
-            --text:       #334155;
-            --text-fixed: #1e293b;
-            --text-user:  #2563eb;
-            --text-error: #dc2626;
-            --line-thin:  #94a3b8;
-            --line-thick: #475569;
-            --cell-hover: #e2e8f0;
-            --cell-sel:   #bfdbfe;
-            --cell-fixed: #f8fafc;
-            --cell-error: #fee2e2;
-            --cell-same:  #dbeafe;
-            --cell-notes: #f0fdf4;
+            --bg:#f1f5f9; --panel:#ffffff; --ink:#1e293b; --ink2:#475569;
+            --line:#cbd5e1; --line-thick:#475569;
+            --blau:#2563eb; --verd:#16a34a; --vermell:#dc2626;
+            --c-veina:#eef3fa; --c-igual:#bcd5fb; --c-sel:#8fbcfb;
+            --c-zona:#fef3c7; --c-pista:#fcd34d;
+            --mida:max(264px, min(96vw, 540px, calc(100dvh - 318px)));
         }
+        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+        html, body { height:100%; }
+        body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink2);
+               display:flex; flex-direction:column; min-height:100dvh; -webkit-tap-highlight-color:transparent; }
+        button { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; }
+        button:focus-visible { outline:3px solid #f59e0b; outline-offset:1px; }
 
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html, body {
-            height: 100%;
-            font-family: system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        /* HEADER */
-        header { width:100%; background:#1e293b; border-bottom:1px solid #334155;
-                 padding:10px 16px; display:flex; align-items:center;
-                 justify-content:space-between; position:sticky; top:0; z-index:50; flex-shrink:0; }
+        header { background:#1e293b; border-bottom:1px solid #334155; padding:8px 14px; display:flex;
+                 align-items:center; justify-content:space-between; flex-shrink:0; }
         .logo { display:flex; align-items:center; gap:8px; text-decoration:none; }
         .logo-txt { font-size:.9rem; font-weight:900; color:white; letter-spacing:-.5px; }
         .logo-txt span { color:#3b82f6; }
         .hdr-title { font-size:.95rem; font-weight:700; color:white; letter-spacing:.5px; }
+        .hdr-dreta { display:flex; align-items:center; gap:4px; }
+        #temps { font-weight:800; color:#93c5fd; letter-spacing:1px; font-variant-numeric:tabular-nums; min-width:50px; text-align:right; }
+        .ic-btn { background:none; border:0; font-size:1.1rem; padding:6px; line-height:1; }
 
-        /* TIMER */
-        #timer-display {
-            font-size: 1rem;
-            font-weight: 800;
-            color: #93c5fd;
-            letter-spacing: 2px;
-            font-variant-numeric: tabular-nums;
-            min-width: 58px;
-            text-align: right;
-        }
+        main { flex:1 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:8px 6px; }
+        .fila { display:flex; gap:5px; width:var(--mida); }
+        .fila button { flex:1; min-width:0; border:1.5px solid var(--line); border-radius:8px; background:white; font-weight:700; }
+        .nivells button { padding:8px 2px; font-size:.78rem; }
+        .nivells button.actiu { background:var(--ink); border-color:var(--ink); color:white; }
+        .eines button { padding:5px 1px 6px; font-size:.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
+        .eines .ic { font-size:1.05rem; line-height:1.15; }
+        .eines button.on { background:#dcfce7; border-color:var(--verd); color:#15803d; }
+        .eines button.pend { background:var(--c-zona); border-color:#d97706; color:#92400e; }
+        button:disabled { opacity:.4; cursor:default; }
 
-        /* MAIN: ocupa tot l'espai restant */
-        main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px 8px;
-            overflow: hidden;
-            gap: 4px;
-        }
+        #tauler { width:var(--mida); height:var(--mida); display:grid; grid-template-columns:repeat(9,minmax(0,1fr));
+                  grid-template-rows:repeat(9,minmax(0,1fr)); border:2px solid var(--line-thick); border-radius:6px;
+                  overflow:hidden; background:white; box-shadow:0 4px 16px rgba(0,0,0,.1); flex-shrink:0; }
+        .cel { position:relative; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+               background:white; font-weight:600; font-size:calc(var(--mida) * .062); line-height:1; display:flex;
+               align-items:center; justify-content:center; color:var(--blau); user-select:none; -webkit-user-select:none; }
+        .cel.fix { color:var(--ink); font-weight:800; }
+        .cel.ajuda { color:#9333ea; }
+        .cel.d3 { border-right:2px solid var(--line-thick); } .cel.b3 { border-bottom:2px solid var(--line-thick); }
+        .cel.d9 { border-right:0; } .cel.b9 { border-bottom:0; }
+        .cel.veina { background:var(--c-veina); }
+        .cel.igual { background:var(--c-igual); }
+        .cel.zona { background:var(--c-zona); }
+        .cel.marca { background:var(--c-pista); }
+        .cel.sel { background:var(--c-sel); box-shadow:inset 0 0 0 2px var(--blau); }
+        .cel.mal { color:var(--vermell); background:#fee2e2; }
+        .cel.mal.sel { box-shadow:inset 0 0 0 2px var(--vermell); }
+        .cel:focus-visible { outline-offset:-3px; z-index:1; }
+        .notes { position:absolute; inset:1px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); }
+        .notes i { font-style:normal; font-size:calc(var(--mida) * .0245); font-weight:600; color:#5b6b82; display:flex; align-items:center; justify-content:center; }
+        .notes i.n-igual { color:white; background:var(--blau); border-radius:3px; }
+        @keyframes complet { 40% { background:#bbf7d0; } }
+        .cel.complet { animation:complet .6s ease; }
 
-        /* BOTONS DE DIFICULTAT */
-        .controls {
-            display: flex;
-            gap: 5px;
-            flex-shrink: 0;
-            width: 100%;
-            max-width: 420px;
-        }
+        #missatge { width:var(--mida); min-height:2.7em; font-size:.84rem; line-height:1.35; font-weight:600; text-align:center;
+                    display:flex; align-items:center; justify-content:center; }
+        #missatge.pista { background:var(--c-zona); color:#78350f; border-radius:8px; padding:6px 10px; text-align:left; }
+        #missatge.err { color:var(--vermell); } #missatge.be { color:#15803d; }
 
-        .controls button {
-            flex: 1;
-            padding: 6px 4px;
-            border: 2px solid #cbd5e1;
-            border-radius: 6px;
-            background: white;
-            color: var(--text);
-            cursor: pointer;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-        .controls button:hover { background: #e2e8f0; }
-        .controls button.primary {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: white;
-        }
-        .controls button.primary:hover { background: #1d4ed8; }
-        .controls button.active-diff {
-            background: #1e293b;
-            border-color: #1e293b;
-            color: white;
-        }
+        .numeros button { min-height:48px; padding:4px 0; font-size:1.3rem; line-height:1.05; color:var(--blau); }
+        .numeros small { display:block; font-size:.62rem; font-weight:600; color:#64748b; }
+        .numeros button.fet { opacity:.3; }
+        .numeros.notes-on button { background:#f0fdf4; border-color:#86efac; color:#15803d; }
 
-        /* TOOLBAR: desfer, notes, pista */
-        .toolbar {
-            display: flex;
-            gap: 5px;
-            flex-shrink: 0;
-            width: 100%;
-            max-width: 420px;
-        }
-        .tool-btn {
-            flex: 1;
-            padding: 6px 4px;
-            border: 2px solid #cbd5e1;
-            border-radius: 6px;
-            background: white;
-            color: var(--text);
-            cursor: pointer;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: 0.68rem;
-            font-weight: 700;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-        }
-        .tool-btn:hover { background: #e2e8f0; }
-        .tool-btn.notes-on {
-            background: #dcfce7;
-            border-color: #16a34a;
-            color: #15803d;
-        }
-        .tool-btn:disabled { opacity: 0.4; cursor: default; }
+        footer { background:#1e293b; color:#94a3b8; text-align:center; padding:12px; font-size:.72rem; font-weight:600; flex-shrink:0; }
+        footer a { color:inherit; text-decoration:none; }
 
-        /* TAULELL */
-        .game-board {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            grid-template-rows: repeat(9, 1fr);
-            background: var(--line-thick);
-            border: 2px solid var(--line-thick);
-            border-radius: 4px;
-            gap: 0;
-            width: min(92vw, 92vw);
-            height: min(92vw, 92vw);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-            flex-shrink: 1;
-            max-width: 440px;
-            max-height: 440px;
-        }
-
-        .cell {
-            background: var(--board-bg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.15s;
-            border-right:  1px solid var(--line-thin);
-            border-bottom: 1px solid var(--line-thin);
-            font-size: clamp(14px, 5vw, 26px);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cell:nth-child(9n)   { border-right: none; }
-        .cell:nth-child(n+73) { border-bottom: none; }
-
-        .cell.right-thick  { border-right:  2px solid var(--line-thick); }
-        .cell.bottom-thick { border-bottom: 2px solid var(--line-thick); }
-
-        .cell:hover    { background: var(--cell-hover); }
-        .cell.fixed    { background: var(--cell-fixed); color: var(--text-fixed); cursor: default; }
-        .cell.fixed:hover { background: var(--cell-fixed); }
-        .cell.selected { background: var(--cell-sel) !important; }
-        .cell.same-num { background: var(--cell-same); }
-        .cell.user-input { color: var(--text-user); }
-        .cell.error    { background: var(--cell-error) !important; color: var(--text-error); }
-
-        /* NOTES (mini números) */
-        .cell.has-notes { font-size: 0; }
-        .notes-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: repeat(2, 1fr);
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            inset: 0;
-        }
-        .note-num {
-            font-size: clamp(7px, 2.5vw, 13px);
-            font-weight: 700;
-            color: #64748b;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-        }
-
-        /* MISSATGE */
-        .status {
-            font-size: 0.72rem;
-            font-weight: 700;
-            height: 1em;
-            color: #475569;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        /* TECLAT NUMÈRIC */
-        .numpad {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
-            gap: 4px;
-            width: 100%;
-            max-width: 420px;
-            flex-shrink: 0;
-        }
-
-        .num-btn {
-            padding: 10px 0;
-            min-height: 44px;
-            background: white;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 6px;
-            font-family: system-ui, -apple-system, sans-serif;
-            font-size: clamp(14px, 4vw, 20px);
-            font-weight: 700;
-            color: var(--text);
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-        .num-btn:hover { background: #e2e8f0; }
-        .num-btn.del { background: #fee2e2; border-color: #fca5a5; color: #dc2626; font-size: clamp(12px, 3.5vw, 18px); }
-        .num-btn.del:hover { background: #fecaca; }
-        .num-btn.notes-mode { background: #dcfce7; border-color: #86efac; color: #15803d; }
-
-        /* FOOTER */
-        footer {
-            background: #1e293b;
-            border-top: 1px solid #334155;
-            color: #64748b;
-            text-align: center;
-            padding: 5px;
-            font-size: 10px;
-            flex-shrink: 0;
-        }
-        footer a {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            opacity: 0.4;
-            transition: opacity 0.2s;
-            color: #cbd5e1;
-            text-decoration: none;
-        }
-        footer a:hover { opacity: 0.8; }
-
-        /* MODAL VICTÒRIA */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15,23,42,.65);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        .modal-overlay.actiu { display: flex; }
-        .modal {
-            background: white;
-            border-radius: 20px;
-            padding: 28px 22px 22px;
-            max-width: 340px;
-            width: 100%;
-            box-shadow: 0 20px 60px rgba(0,0,0,.3);
-            text-align: center;
-        }
-        .modal-emoji { font-size: 3rem; margin-bottom: 8px; }
-        .modal-titol { font-size: 1.3rem; font-weight: 900; color: #1e293b; margin-bottom: 6px; }
-        .modal-temps { font-size: 1.1rem; font-weight: 700; color: #2563eb; margin-bottom: 16px; }
-        .modal-text  { font-size: .85rem; color: #475569; margin-bottom: 18px; }
-        .btn-modal { font-family: system-ui, -apple-system, sans-serif; background: #2563eb; color: white; border: none; border-radius: 12px; padding: 13px 28px; font-size: .9rem; font-weight: 700; cursor: pointer; width: 100%; }
-        .btn-modal:hover { background: #1d4ed8; }
-
-        /* CONFETI */
-        .confeti-c { position: fixed; inset: 0; pointer-events: none; z-index: 300; overflow: hidden; }
-        .confeti-p { position: absolute; top: -20px; animation: cau linear forwards; }
-        @keyframes cau { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
-
-        /* ESCRIPTORI */
-        @media (min-width: 640px) {
-            .game-board {
-                width: min(60vmin, 440px);
-                height: min(60vmin, 440px);
-            }
-            .numpad { width: min(60vmin, 440px); }
-            .toolbar { width: min(60vmin, 440px); }
-            .controls { width: min(60vmin, 440px); }
-            .cell { font-size: clamp(14px, 3vmin, 26px); }
-            main { justify-content: space-evenly; }
-        }
+        .modal-fons { display:none; position:fixed; inset:0; background:rgba(15,23,42,.65); z-index:200; align-items:center; justify-content:center; padding:18px; }
+        .modal-fons.obert { display:flex; }
+        .modal { background:white; border-radius:18px; padding:24px 22px 20px; max-width:380px; width:100%; max-height:92dvh; overflow:auto; text-align:center; font-size:.92rem; line-height:1.5; }
+        .modal .gran { font-size:2.6rem; line-height:1.1; }
+        .modal h2 { font-size:1.25rem; color:var(--ink); margin:4px 0 8px; }
+        .modal ul { text-align:left; padding-left:18px; } .modal li { margin:7px 0; }
+        .modal button { width:100%; border:0; border-radius:11px; padding:12px; margin-top:8px; font-weight:700; background:#e2e8f0; }
+        .modal button.principal { background:var(--blau); color:white; margin-top:16px; }
+        .confeti { position:fixed; top:-20px; z-index:300; pointer-events:none; animation:cau linear forwards; }
+        @keyframes cau { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+        @media (prefers-reduced-motion:reduce) { .cel.complet, .confeti { animation:none; } .confeti { display:none; } }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
-
 </head>
 <body>
 
-<!-- HEADER -->
     <header>
     <a href="https://gobo26.github.io/gobo26/" target="_self" class="logo">
         <svg width="32" height="32" viewBox="0 0 40 46" fill="none">
@@ -324,86 +105,54 @@
         <span class="logo-txt">Gobo<span>26</span></span>
     </a>
     <span class="hdr-title">SUDOKU</span>
-    <span id="timer-display">0:00</span>
+    <div class="hdr-dreta">
+        <span id="temps">0:00</span>
+        <button type="button" class="ic-btn" id="b-so" aria-label="So">🔊</button>
+        <button type="button" class="ic-btn" id="b-ajuda" aria-label="Com es juga">❓</button>
+    </div>
 </header>
 
-    <!-- MAIN -->
     <main>
-        <div class="controls">
-            <button type="button" id="btn-facil"  onclick="newGame('easy')">Fàcil</button>
-            <button type="button" id="btn-mitja"  onclick="newGame('medium')">Mitjà</button>
-            <button type="button" id="btn-dificil" onclick="newGame('hard')">Difícil</button>
-            <button type="button" id="btn-diari" onclick="newGame('daily')">📅 Diari</button>
-            <button type="button" class="primary" onclick="checkSolution()">Comprovar</button>
+        <div class="fila nivells" id="nivells">
+            <button type="button" data-dif="easy">Fàcil</button>
+            <button type="button" data-dif="medium">Mitjà</button>
+            <button type="button" data-dif="hard">Difícil</button>
+            <button type="button" data-dif="daily">📅 Diari</button>
         </div>
-
-        <div class="toolbar">
-            <button type="button" class="tool-btn" id="btn-desfer" onclick="desfer()" title="Desfer">↩ Desfer</button>
-            <button type="button" class="tool-btn" id="btn-notes" onclick="toggleNotes()" title="Mode notes">✏️ Notes</button>
-            <button type="button" class="tool-btn" id="btn-pista" onclick="donarPista()" title="Pista">💡 Pista</button>
-            <button type="button" class="tool-btn" id="btn-so" onclick="toggleSo()" title="Activar o silenciar el so">🔊</button>
-        </div>
-
-        <div id="board" class="game-board"></div>
-
-        <div class="status" id="message"></div>
-
-        <div class="numpad" id="numpad">
-            <button type="button" class="num-btn" onclick="inputNumber(1)">1</button>
-            <button type="button" class="num-btn" onclick="inputNumber(2)">2</button>
-            <button type="button" class="num-btn" onclick="inputNumber(3)">3</button>
-            <button type="button" class="num-btn" onclick="inputNumber(4)">4</button>
-            <button type="button" class="num-btn" onclick="inputNumber(5)">5</button>
-            <button type="button" class="num-btn" onclick="inputNumber(6)">6</button>
-            <button type="button" class="num-btn" onclick="inputNumber(7)">7</button>
-            <button type="button" class="num-btn" onclick="inputNumber(8)">8</button>
-            <button type="button" class="num-btn" onclick="inputNumber(9)">9</button>
-            <button type="button" class="num-btn del" onclick="inputNumber('delete')">✕</button>
+        <div id="tauler" aria-label="Tauler de sudoku"></div>
+        <div id="missatge" role="status" aria-live="polite"></div>
+        <div class="fila numeros" id="numeros"></div>
+        <div class="fila eines">
+            <button type="button" id="b-desfer"><span class="ic">↩️</span>Desfés</button>
+            <button type="button" id="b-esborra"><span class="ic">🧽</span>Esborra</button>
+            <button type="button" id="b-notes" aria-pressed="false"><span class="ic">✏️</span><span id="t-notes">Notes</span></button>
+            <button type="button" id="b-omple"><span class="ic">🪄</span>Omple</button>
+            <button type="button" id="b-pista"><span class="ic">💡</span><span id="t-pista">Pista</span></button>
+            <button type="button" id="b-comprova"><span class="ic">✅</span>Revisa</button>
         </div>
     </main>
 
-    <!-- FOOTER -->
-    <footer style="font-size:.72rem;color:#94a3b8;font-weight:600;text-align:center;padding:16px;flex-shrink:0;border-top:1px solid #1e2d45;">
-    <a href="https://gobo26.github.io/gobo26/" target="_self"
-       style="display:inline-flex;align-items:center;gap:6px;opacity:0.4;transition:opacity 0.2s;color:#94a3b8;text-decoration:none;"
-       onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=0.4">
-        <svg width="13" height="13" viewBox="0 0 100 100" fill="none"><polygon points="50,2 93,26 93,74 50,98 7,74 7,26" fill="#94a3b8"/><text x="50" y="44" text-anchor="middle" fill="white" font-size="26" font-weight="800" font-family="sans-serif">G</text><text x="50" y="68" text-anchor="middle" fill="#1e293b" font-size="22" font-weight="700" font-family="sans-serif">26</text></svg>
-        Una aplicació de Gobo26
-    </a>
-</footer>
+    <footer><a href="https://gobo26.github.io/gobo26/">Una aplicació de Gobo26</a></footer>
 
-    <!-- MODAL VICTÒRIA -->
-    <div class="modal-overlay" id="modal-victora">
-        <div class="modal">
-            <div class="modal-emoji">🎉</div>
-            <div class="modal-titol">Sudoku completat!</div>
-            <div class="modal-temps" id="modal-temps-text"></div>
-            <div class="modal-text" id="modal-body"></div>
-            <button type="button" class="btn-modal" onclick="document.getElementById('modal-victora').classList.remove('actiu')">Tanca</button>
-        </div>
-    </div>
-
-    <!-- CONFETI -->
-    <div class="confeti-c" id="confeti"></div>
+    <div class="modal-fons" id="modal-fons"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
     <script>
-        let board = [], solution = [], selectedCell = null;
-        let userBoard = [];           // valors posats per l'usuari (0 = buit)
-        let hintCells = [];           // cel·les revelades amb pista (color violeta)
-        let notesBoard = [];          // notes[r][c] = Set de números candidats
-        let notesMode = false;
-        let historial = [];           // [{row, col, prev, prevNotes, isnotes}]
-        let currentDifficulty = 'easy';
-        let pistes = 3;
-        let jocAcabat = true;         // true fins que comença la primera partida
+        // ══ MOTOR ════════════════════════════════════════════════════════════
+        // Cada sudoku es genera de manera que es pugui resoldre NOMÉS amb lògica
+        // (mai endevinant), cosa que també garanteix que la solució és única.
+        // Tauler = array de 81; candidats = màscara de bits (bit d-1 = número d).
+        const UNITATS = [];   // 0-8 files, 9-17 columnes, 18-26 quadres
+        for (let a = 0; a < 9; a++) UNITATS.push([0,1,2,3,4,5,6,7,8].map(b => a * 9 + b));
+        for (let a = 0; a < 9; a++) UNITATS.push([0,1,2,3,4,5,6,7,8].map(b => b * 9 + a));
+        for (let a = 0; a < 9; a++) UNITATS.push([0,1,2,3,4,5,6,7,8].map(b =>
+            (Math.floor(a / 3) * 3 + Math.floor(b / 3)) * 9 + (a % 3) * 3 + b % 3));
+        const UNI_DE = Array.from({ length: 81 }, (_, i) => UNITATS.map((u, k) => u.includes(i) ? k : -1).filter(k => k >= 0));
+        const VEINS = UNI_DE.map((us, i) => [...new Set(us.flatMap(u => UNITATS[u]))].filter(j => j !== i));
+        const ORDRE_U = [18,19,20,21,22,23,24,25,26,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
+        const TOTS = 511, bit = d => 1 << (d - 1);
+        const quants = m => { let n = 0; while (m) { m &= m - 1; n++; } return n; };
+        const digits = m => [1,2,3,4,5,6,7,8,9].filter(d => m & bit(d));
 
-        const DIF_NOM = { easy: 'Fàcil', medium: 'Mitjà', hard: 'Difícil', daily: 'Repte del dia' };
-        const DIF_BTN = { easy: 'btn-facil', medium: 'btn-mitja', hard: 'btn-dificil', daily: 'btn-diari' };
-        const TOTS_BTN = ['btn-facil', 'btn-mitja', 'btn-dificil', 'btn-diari'];
-
-        // ── REPTE DEL DIA ────────────────────────────────────────────────────
-        // Generador determinista: el mateix sudoku per a tothom cada dia
-        let rng = Math.random;
         function mulberry32(a) {
             return function() {
                 let t = a += 0x6D2B79F5;
@@ -412,589 +161,523 @@
                 return ((t ^ t >>> 14) >>> 0) / 4294967296;
             };
         }
-        function dataAvui() {
+        function barreja(a, rng) {
+            for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+            return a;
+        }
+        function candidats(g) {
+            return g.map((v, i) => {
+                if (v) return 0;
+                let m = TOTS;
+                for (const j of VEINS[i]) if (g[j]) m &= ~bit(g[j]);
+                return m;
+            });
+        }
+        // Omple el tauler per força bruta (per generar i per a partides antigues)
+        function omple(g, rng) {
+            const c = candidats(g);
+            let i = -1, min = 10;
+            for (let k = 0; k < 81; k++) if (!g[k]) { const n = quants(c[k]); if (n < min) { min = n; i = k; } }
+            if (i < 0) return true;
+            for (const d of barreja(digits(c[i]), rng)) { g[i] = d; if (omple(g, rng)) return true; }
+            g[i] = 0;
+            return false;
+        }
+
+        // Casella que es pot omplir directament
+        function cercaSenzill(g, c) {
+            for (const u of ORDRE_U) for (let d = 1; d <= 9; d++) {
+                let on = -1, n = 0;
+                for (const i of UNITATS[u]) if (c[i] & bit(d)) { on = i; if (++n > 1) break; }
+                if (n === 1) return { i: on, d, u };
+            }
+            for (let i = 0; i < 81; i++) if (!g[i] && quants(c[i]) === 1) return { i, d: digits(c[i])[0], u: -1 };
+            return null;
+        }
+        // Passos que no omplen cap casella però descarten candidats.
+        // ok(c) diu si el raonament continua sent vàlid amb uns altres candidats.
+        function cercaDescart(g, c) {
+            // Un número tancat: en una unitat, totes les opcions de d cauen dins d'una altra
+            for (const u of ORDRE_U) for (let d = 1; d <= 9; d++) {
+                const llocs = UNITATS[u].filter(i => c[i] & bit(d));
+                if (llocs.length < 2 || llocs.length > 3) continue;
+                for (const w of UNI_DE[llocs[0]]) {
+                    if (w === u || !llocs.every(i => UNITATS[w].includes(i))) continue;
+                    const fora = UNITATS[w].filter(i => !UNITATS[u].includes(i) && (c[i] & bit(d)));
+                    if (fora.length) return { tipus: 'tancat', u, w, ds: [d], cels: llocs, treu: fora.map(i => [i, bit(d)]),
+                        ok: k => UNITATS[u].every(i => !(k[i] & bit(d)) || UNITATS[w].includes(i)) };
+                }
+            }
+            for (let u = 0; u < 27; u++) {
+                const b = UNITATS[u].filter(i => !g[i]);
+                // Parella vista: dues caselles amb els mateixos dos números
+                for (let x = 0; x < b.length; x++) for (let y = x + 1; y < b.length; y++) {
+                    const m = c[b[x]];
+                    if (m !== c[b[y]] || quants(m) !== 2) continue;
+                    const fora = b.filter(i => i !== b[x] && i !== b[y] && (c[i] & m));
+                    const p = b[x], q = b[y];
+                    if (fora.length) return { tipus: 'parella', u, ds: digits(m), cels: [p, q], treu: fora.map(i => [i, m]),
+                        ok: k => !(k[p] & ~m) && !(k[q] & ~m) };
+                }
+                // Parella amagada: dos números que només caben en dues caselles
+                for (let d = 1; d <= 9; d++) for (let e = d + 1; e <= 9; e++) {
+                    const m = bit(d) | bit(e), ll = b.filter(i => c[i] & m);
+                    if (ll.length !== 2 || !b.some(i => c[i] & bit(d)) || !b.some(i => c[i] & bit(e))) continue;
+                    const sobra = ll.filter(i => c[i] & ~m);
+                    if (sobra.length) return { tipus: 'amagada', u, ds: [d, e], cels: ll, treu: sobra.map(i => [i, TOTS & ~m]),
+                        ok: k => UNITATS[u].every(i => ll.includes(i) || !(k[i] & m)) };
+                }
+            }
+            return null;
+        }
+        const aplica = (c, pas) => pas.treu.forEach(([i, m]) => { c[i] &= ~m; });
+        function posaA(g, c, i, d) { g[i] = d; c[i] = 0; for (const j of VEINS[i]) c[j] &= ~bit(d); }
+
+        // nivell 1: només caselles directes · nivell 2: també descartant candidats
+        function resolLogic(g0, nivell) {
+            const g = g0.slice(), c = candidats(g);
+            for (;;) {
+                const s = cercaSenzill(g, c);
+                if (s) { posaA(g, c, s.i, s.d); continue; }
+                const e = nivell > 1 ? cercaDescart(g, c) : null;
+                if (!e) break;
+                aplica(c, e);
+            }
+            return g.every(v => v);
+        }
+
+        const NIV = { easy: { min: 40, n: 1 }, medium: { min: 30, n: 1 }, hard: { min: 22, n: 2 } };
+        function genera(dif, rng) {
+            const { min, n } = NIV[dif];
+            for (let intent = 0; ; intent++) {
+                const sol = Array(81).fill(0);
+                omple(sol, rng);
+                const g = sol.slice();
+                let plens = 81;
+                for (const p of barreja([...Array(41).keys()], rng)) {      // simètric, com els dels diaris
+                    const q = 80 - p, k = p === q ? 1 : 2;
+                    if (plens - k < min) continue;
+                    g[p] = g[q] = 0;
+                    if (resolLogic(g, n)) plens -= k; else { g[p] = sol[p]; g[q] = sol[q]; }
+                }
+                if (dif === 'medium' && plens > 32 && intent < 40) continue;
+                if (dif === 'hard' && resolLogic(g, 1) && intent < 200) continue;
+                return { fix: g, sol };
+            }
+        }
+
+        // ── Pista raonada: la propera casella que es pot deduir i per què ────
+        function cercaPista(g) {
+            const ini = candidats(g), c = ini.slice();
+            let passos = [], s;
+            while (!(s = cercaSenzill(g, c))) {
+                const e = cercaDescart(g, c);
+                if (!e) return null;
+                passos.push(e); aplica(c, e);
+            }
+            const serveix = ps => {
+                const k = ini.slice();
+                for (const p of ps) { if (!p.ok(k)) return false; aplica(k, p); }
+                return s.u < 0 ? k[s.i] === bit(s.d)
+                    : UNITATS[s.u].every(i => i === s.i ? k[i] & bit(s.d) : !(k[i] & bit(s.d)));
+            };
+            for (let k = passos.length - 1; k >= 0; k--) {          // només els passos que calen
+                const menys = passos.filter((_, x) => x !== k);
+                if (serveix(menys)) passos = menys;
+            }
+            return { ...s, passos };
+        }
+        const NOM_Q = ["de dalt a l'esquerra", 'de dalt al mig', 'de dalt a la dreta', "del mig a l'esquerra", 'del centre',
+            'del mig a la dreta', "de baix a l'esquerra", 'de baix al mig', 'de baix a la dreta'];
+        const nomU = (u, prep) => u < 18
+            ? ({ a: 'a la ', de: 'de la ' }[prep]) + (u < 9 ? 'fila ' + (u + 1) : 'columna ' + (u - 8))
+            : ({ a: 'al ', de: 'del ' }[prep]) + 'quadre ' + NOM_Q[u - 18];
+        const elN = d => d === 1 ? "l'1" : 'el ' + d;
+        const maj = t => t[0].toUpperCase() + t.slice(1);
+        function textPas(p) {
+            const ds = p.ds.map(elN).join(' i ');
+            if (p.tipus === 'tancat') return `${maj(nomU(p.u, 'a'))}, ${ds} ha d'anar per força ${nomU(p.w, 'a')}: descarta'l de la resta ${nomU(p.w, 'de')}.`;
+            if (p.tipus === 'parella') return `${maj(nomU(p.u, 'a'))} hi ha dues caselles que només poden ser ${ds}: descarta'ls de les altres.`;
+            return `${maj(nomU(p.u, 'a'))}, ${ds} només caben en dues caselles: allà no hi pot anar res més.`;
+        }
+        function textPista(p) {
+            return p.passos.map(textPas).concat(p.u < 0
+                ? 'A la casella marcada només hi queda un número possible. Quin és?'
+                : `${maj(nomU(p.u, 'a'))}, ${elN(p.d)} només pot anar en un lloc. On?`)
+                .join(p.passos.length ? ' → ' : ' ');
+        }
+
+        // ══ ESTAT ════════════════════════════════════════════════════════════
+        const $ = id => document.getElementById(id);
+        const DIF_NOM = { easy: 'Fàcil', medium: 'Mitjà', hard: 'Difícil', daily: 'Repte del dia' };
+        // fix: números donats · val: tauler actual · notes: màscares · aj: posats per la pista
+        let P = null;                       // { dif, dia, fix, sol, val, notes, aj, ajudes, segons, hist }
+        let sel = -1, modeNotes = false, acabat = true;
+        let mals = new Set();               // assenyalats per «Revisa»
+        let pista = null;                   // pista explicada, pendent de posar
+        let cels = [];
+
+        const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+        const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+        const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+
+        function dataText(enrere) {
             const d = new Date();
+            d.setDate(d.getDate() - (enrere || 0));
             return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
         }
-        function llavorDelDia() {
-            const d = new Date();
-            return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+        function desa() {
+            if (!P || acabat) return;
+            lsSet('sudoku_partida', { v: 2, ...P, hist: P.hist.slice(-150) });
         }
-        // Ratxa de dies consecutius amb el repte completat
-        function actualitzarRatxaDiaria() {
-            const avui = dataAvui();
-            let d;
-            try { d = JSON.parse(localStorage.getItem('sudoku_diari')) || {}; } catch (e) { d = {}; }
-            if (d.ultimaData === avui) return d; // ja completat avui
-            const ahir = new Date(Date.now() - 86400000);
-            const ahirStr = ahir.getFullYear() + '-' + String(ahir.getMonth() + 1).padStart(2, '0') + '-' + String(ahir.getDate()).padStart(2, '0');
-            d.ratxa = (d.ultimaData === ahirStr) ? (d.ratxa || 0) + 1 : 1;
-            if (!d.millor || d.ratxa > d.millor) d.millor = d.ratxa;
-            d.ultimaData = avui;
-            localStorage.setItem('sudoku_diari', JSON.stringify(d));
-            return d;
+        function recupera() {
+            const p = lsGet('sudoku_partida', null);
+            if (!p) return false;
+            try {
+                if (p.v === 2) P = p;
+                else {                      // format antic (9×9)
+                    const fix = p.board.flat(), val = fix.map((v, i) => v || p.userBoard.flat()[i] || 0);
+                    P = { dif: p.dif || 'easy', dia: '', fix, sol: p.solution.flat(), val, aj: (p.hints || []).flat().map(Number),
+                          notes: (p.notes || []).flat().map(a => a.reduce((m, d) => m | bit(d), 0)),
+                          ajudes: 3 - (p.pistes == null ? 3 : p.pistes), segons: p.segons || 0, hist: [], antiga: true };
+                    for (let i = 0; i < 81; i++) { P.notes[i] = P.notes[i] || 0; P.aj[i] = P.aj[i] || 0; }
+                }
+                if (P.fix.length !== 81 || P.val.length !== 81 || P.sol.length !== 81) return false;
+            } catch (e) { P = null; return false; }
+            acabat = false;
+            return true;
+        }
+        // Els sudokus antics podien tenir més d'una solució: se segueix la de l'usuari
+        function solucioAntiga() {
+            if (!P.antiga || xocs().size) return;
+            const g = P.val.slice();
+            if (omple(g, () => 0.5)) P.sol = g;
         }
 
-        // ── SO ───────────────────────────────────────────────────────────────
-        let soActiu = localStorage.getItem('sudoku_so') !== 'off';
-        let audioCtx = null;
-        function ctxAudio() {
-            if (!soActiu) return null;
-            if (!audioCtx) {
-                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
-                catch (e) { return null; }
-            }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            return audioCtx;
-        }
+        // ── So ───────────────────────────────────────────────────────────────
+        let soActiu = true, audioCtx = null;
+        try { soActiu = localStorage.getItem('sudoku_so') !== 'off'; } catch (e) {}
         function nota(freq, t, dur, tipus, vol) {
-            const c = ctxAudio(); if (!c) return;
-            const o = c.createOscillator(), g = c.createGain();
-            o.type = tipus || 'sine';
-            o.frequency.value = freq;
-            g.gain.setValueAtTime(0.0001, c.currentTime + t);
-            g.gain.exponentialRampToValueAtTime(vol || 0.3, c.currentTime + t + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t + dur);
-            o.connect(g); g.connect(c.destination);
-            o.start(c.currentTime + t);
-            o.stop(c.currentTime + t + dur + 0.05);
+            if (!soActiu) return;
+            try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const o = audioCtx.createOscillator(), g = audioCtx.createGain(), z = audioCtx.currentTime + t;
+                o.type = tipus; o.frequency.value = freq;
+                g.gain.setValueAtTime(0.0001, z);
+                g.gain.exponentialRampToValueAtTime(vol, z + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, z + dur);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(z); o.stop(z + dur + 0.05);
+            } catch (e) {}
         }
-        function soToc()     { nota(520, 0, .05, 'triangle', .25); }
-        function soEsborra() { nota(300, 0, .05, 'triangle', .2); }
-        function soError()   { nota(200, 0, .15, 'sawtooth', .15); nota(160, .12, .2, 'sawtooth', .12); }
-        function soBe()      { nota(523, 0, .08, 'sine', .25); nota(659, .09, .1, 'sine', .25); }
-        function soGuanya()  { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => nota(f, i * .12, .25, 'triangle', .3)); }
-        function toggleSo() {
-            soActiu = !soActiu;
-            localStorage.setItem('sudoku_so', soActiu ? 'on' : 'off');
-            actualitzarSoUI();
-        }
-        function actualitzarSoUI() {
-            document.getElementById('btn-so').textContent = soActiu ? '🔊' : '🔇';
-        }
+        const soToc = () => nota(520, 0, .05, 'triangle', .22);
+        const soEsborra = () => nota(300, 0, .05, 'triangle', .18);
+        const soError = () => { nota(200, 0, .15, 'sawtooth', .1); nota(160, .12, .2, 'sawtooth', .08); };
+        const soBe = () => { nota(523, 0, .08, 'sine', .22); nota(659, .09, .12, 'sine', .22); };
+        const soGuanya = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => nota(f, i * .12, .25, 'triangle', .28));
+        function pintaSo() { $('b-so').textContent = soActiu ? '🔊' : '🔇'; }
 
-        // ── RÈCORDS ──────────────────────────────────────────────────────────
-        let records = (() => {
-            try { return JSON.parse(localStorage.getItem('sudoku_records')) || {}; }
-            catch (e) { return {}; }
-        })();
+        // ── Cronòmetre (s'atura si la pestanya no es veu) ────────────────────
+        const rellotge = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+        const tempsText = s => s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`;
+        setInterval(() => {
+            if (!P || acabat || document.hidden || $('modal-fons').classList.contains('obert')) return;
+            P.segons++;
+            $('temps').textContent = rellotge(P.segons);
+            if (P.segons % 10 === 0) desa();
+        }, 1000);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) desa(); });
 
-        // ── PERSISTÈNCIA DE PARTIDA ──────────────────────────────────────────
-        function guardarPartida() {
-            if (jocAcabat) { localStorage.removeItem('sudoku_partida'); return; }
-            localStorage.setItem('sudoku_partida', JSON.stringify({
-                board: board,
-                solution: solution,
-                userBoard: userBoard,
-                notes: notesBoard.map(row => row.map(s => Array.from(s))),
-                hints: hintCells,
-                dif: currentDifficulty,
-                pistes: pistes,
-                segons: timerSeconds
-            }));
-        }
-
-        function restaurarPartida() {
-            let p;
-            try { p = JSON.parse(localStorage.getItem('sudoku_partida')); }
-            catch (e) { return false; }
-            if (!p || !p.board || !p.solution || !p.userBoard) return false;
-
-            board = p.board;
-            solution = p.solution;
-            userBoard = p.userBoard;
-            hintCells = p.hints || Array(9).fill(null).map(() => Array(9).fill(false));
-            notesBoard = (p.notes || Array(9).fill(null).map(() => Array(9).fill(null).map(() => [])))
-                .map(row => row.map(a => new Set(a)));
-            currentDifficulty = p.dif || 'easy';
-            pistes = (typeof p.pistes === 'number') ? p.pistes : 3;
-            historial = [];
-            notesMode = false;
-            jocAcabat = false;
-            selectedCell = null;
-
-            TOTS_BTN.forEach(id =>
-                document.getElementById(id).classList.remove('active-diff'));
-            document.getElementById(DIF_BTN[currentDifficulty] || 'btn-facil').classList.add('active-diff');
-            document.getElementById('btn-pista').textContent = `💡 Pista (${pistes})`;
-            document.getElementById('btn-pista').disabled = pistes === 0;
-
-            updateNotesUI();
-            renderBoard();
-            const msg = document.getElementById('message');
-            msg.textContent = 'Partida recuperada — continues on eres.';
-            msg.style.color = '#2563eb';
-            startTimer(p.segons || 0);
-            return true;
-        }
-
-        // ── TIMER ────────────────────────────────────────────────────────────
-        let timerInterval = null;
-        let timerSeconds = 0;
-        let timerRunning = false;
-
-        function ticInterval() {
-            timerInterval = setInterval(() => {
-                timerSeconds++;
-                updateTimerDisplay();
-                if (timerSeconds % 10 === 0) guardarPartida();
-            }, 1000);
-        }
-
-        function startTimer(des) {
-            stopTimer();
-            timerSeconds = des || 0;
-            updateTimerDisplay();
-            timerRunning = true;
-            ticInterval();
-        }
-
-        function stopTimer() {
-            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-            timerRunning = false;
-        }
-
-        // Pausa el cronòmetre quan la pestanya no és visible (rècords justos)
-        document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-                guardarPartida();
-            } else if (timerRunning && !jocAcabat && !timerInterval) {
-                ticInterval();
+        // ══ PANTALLA ═════════════════════════════════════════════════════════
+        function munta() {
+            for (let i = 0; i < 81; i++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.tabIndex = -1;
+                b.onclick = () => { sel = i; pinta(); };
+                $('tauler').appendChild(b);
+                cels.push(b);
             }
-        });
-
-        function updateTimerDisplay() {
-            const m = Math.floor(timerSeconds / 60);
-            const s = timerSeconds % 60;
-            document.getElementById('timer-display').textContent =
-                m + ':' + String(s).padStart(2, '0');
-        }
-
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return m > 0 ? `${m} min ${s} seg` : `${s} seg`;
-        }
-
-        // ── JOCS ─────────────────────────────────────────────────────────────
-        window.onload = () => {
-            actualitzarSoUI();
-            if (!restaurarPartida()) newGame('easy');
-        };
-
-        function newGame(difficulty) {
-            if (!jocAcabat && historial.length > 0 &&
-                !confirm('Vols començar una partida nova? Es perdrà la partida actual.')) return;
-
-            currentDifficulty = difficulty;
-            pistes = 3;
-            jocAcabat = false;
-            document.getElementById('btn-pista').textContent = '💡 Pista (3)';
-            document.getElementById('btn-pista').disabled = false;
-
-            // Destacar dificultat activa
-            TOTS_BTN.forEach(id =>
-                document.getElementById(id).classList.remove('active-diff'));
-            document.getElementById(DIF_BTN[difficulty]).classList.add('active-diff');
-
-            // Repte del dia: generació determinista a partir de la data
-            rng = difficulty === 'daily' ? mulberry32(llavorDelDia()) : Math.random;
-
-            generateSudoku();
-            removeNumbers(difficulty);
-            userBoard = Array(9).fill(null).map(() => Array(9).fill(0));
-            hintCells = Array(9).fill(null).map(() => Array(9).fill(false));
-            notesBoard = Array(9).fill(null).map(() => Array(9).fill(null).map(() => new Set()));
-            historial = [];
-            notesMode = false;
-            updateNotesUI();
-            renderBoard();
-            const msg = document.getElementById('message');
-            const rec = records[difficulty];
-            msg.textContent = difficulty === 'daily'
-                ? '📅 El sudoku d\'avui — el mateix per a tothom!'
-                : (rec ? `El teu millor temps (${DIF_NOM[difficulty]}): ${formatTime(rec)}` : '');
-            msg.style.color = '#475569';
-            selectedCell = null;
-            startTimer(0);
-            guardarPartida();
-        }
-
-        function generateSudoku() {
-            solution = Array(9).fill().map(() => Array(9).fill(0));
-            fillDiagonal();
-            solveSudoku(solution);
-            board = JSON.parse(JSON.stringify(solution));
-        }
-
-        function fillDiagonal() {
-            for (let i = 0; i < 9; i += 3) fillBox(i, i);
-        }
-
-        function fillBox(row, col) {
-            let num;
-            for (let i = 0; i < 3; i++) {
-                for (let j = 0; j < 3; j++) {
-                    do { num = Math.floor(rng() * 9) + 1; }
-                    while (!isSafeInBox(row, col, num));
-                    solution[row + i][col + j] = num;
-                }
+            for (let d = 1; d <= 9; d++) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.onclick = () => entra(d);
+                $('numeros').appendChild(b);
             }
         }
-
-        function isSafeInBox(rs, cs, num) {
-            for (let i = 0; i < 3; i++)
-                for (let j = 0; j < 3; j++)
-                    if (solution[rs+i][cs+j] === num) return false;
-            return true;
+        function xocs() {
+            const x = new Set();
+            for (let i = 0; i < 81; i++) if (P.val[i] && VEINS[i].some(j => P.val[j] === P.val[i])) x.add(i);
+            return x;
         }
-
-        function isSafe(grid, row, col, num) {
-            for (let x = 0; x < 9; x++)
-                if (grid[row][x] === num || grid[x][col] === num) return false;
-            let sr = row - row%3, sc = col - col%3;
-            for (let i = 0; i < 3; i++)
-                for (let j = 0; j < 3; j++)
-                    if (grid[sr+i][sc+j] === num) return false;
-            return true;
-        }
-
-        function solveSudoku(grid) {
-            for (let i = 0; i < 9; i++)
-                for (let j = 0; j < 9; j++)
-                    if (grid[i][j] === 0) {
-                        for (let n = 1; n <= 9; n++) {
-                            if (isSafe(grid, i, j, n)) {
-                                grid[i][j] = n;
-                                if (solveSudoku(grid)) return true;
-                                grid[i][j] = 0;
-                            }
-                        }
-                        return false;
-                    }
-            return true;
-        }
-
-        function removeNumbers(difficulty) {
-            let count = difficulty === 'easy' ? 30 : difficulty === 'medium' ? 45 : difficulty === 'daily' ? 45 : 55;
-            while (count > 0) {
-                let r = Math.floor(rng()*9), c = Math.floor(rng()*9);
-                if (board[r][c] !== 0) { board[r][c] = 0; count--; }
+        function pinta() {
+            const num = sel >= 0 ? P.val[sel] : 0, x = xocs();
+            const zona = new Set(), marca = new Set();
+            if (pista) {
+                if (pista.u >= 0) UNITATS[pista.u].forEach(i => zona.add(i)); else marca.add(pista.i);
+                pista.passos.forEach(p => p.cels.forEach(i => marca.add(i)));
             }
-        }
-
-        // ── RENDER ────────────────────────────────────────────────────────────
-        function renderBoard() {
-            const container = document.getElementById('board');
-            container.innerHTML = '';
-            for (let i = 0; i < 9; i++) {
-                for (let j = 0; j < 9; j++) {
-                    const div = document.createElement('div');
-                    div.classList.add('cell');
-                    if (j === 2 || j === 5) div.classList.add('right-thick');
-                    if (i === 2 || i === 5) div.classList.add('bottom-thick');
-
-                    if (board[i][j] !== 0) {
-                        div.textContent = board[i][j];
-                        div.classList.add('fixed');
-                    } else {
-                        div.classList.add('user-input');
-                        div.dataset.row = i;
-                        div.dataset.col = j;
-                        div.onclick = () => selectCell(div);
-                        const uv = userBoard[i] ? (userBoard[i][j] || 0) : 0;
-                        if (uv > 0) {
-                            div.textContent = uv;
-                            if (hintCells[i] && hintCells[i][j]) div.style.color = '#9333ea';
-                        } else {
-                            renderCellContent(div, i, j);
-                        }
-                    }
-                    container.appendChild(div);
-                }
-            }
-        }
-
-        function renderCellContent(div, r, c) {
-            const notes = notesBoard[r][c];
-            const num = parseInt(div.textContent) || 0;
-
-            // If has real number
-            if (num > 0) {
-                div.classList.remove('has-notes');
-                div.innerHTML = num;
-                return;
-            }
-            // If has notes
-            if (notes && notes.size > 0) {
-                div.classList.add('has-notes');
-                const grid = document.createElement('div');
-                grid.className = 'notes-grid';
-                const sorted = Array.from(notes).sort((a, b) => a - b).slice(0, 4);
-                for (let i = 0; i < 4; i++) {
-                    const span = document.createElement('span');
-                    span.className = 'note-num';
-                    span.textContent = sorted[i] !== undefined ? sorted[i] : '';
-                    grid.appendChild(span);
-                }
-                div.innerHTML = '';
-                div.appendChild(grid);
-            } else {
-                div.classList.remove('has-notes');
-                div.innerHTML = '';
-            }
-        }
-
-        function refreshAllCells() {
-            document.querySelectorAll('.cell.user-input').forEach(div => {
-                const r = parseInt(div.dataset.row), c = parseInt(div.dataset.col);
-                renderCellContent(div, r, c);
+            cels.forEach((b, i) => {
+                const v = P.val[i], f = Math.floor(i / 9), c = i % 9;
+                let k = 'cel';
+                if (c === 8) k += ' d9'; else if (c % 3 === 2) k += ' d3';
+                if (f === 8) k += ' b9'; else if (f % 3 === 2) k += ' b3';
+                if (P.fix[i]) k += ' fix'; else if (P.aj[i]) k += ' ajuda';
+                if (marca.has(i)) k += ' marca';
+                else if (zona.has(i)) k += ' zona';
+                else if (num && v === num) k += ' igual';
+                else if (!pista && sel >= 0 && VEINS[sel].includes(i)) k += ' veina';
+                if (i === sel) k += ' sel';
+                if (!P.fix[i] && (x.has(i) || mals.has(i))) k += ' mal';
+                b.className = k;
+                if (v) b.textContent = v;
+                else if (P.notes[i]) b.innerHTML = '<span class="notes">' + [1,2,3,4,5,6,7,8,9].map(d =>
+                    `<i${d === num ? ' class="n-igual"' : ''}>${P.notes[i] & bit(d) ? d : ''}</i>`.replace(/ class="n-igual"(?=><\/i>)/, '')).join('') + '</span>';
+                else b.textContent = '';
+                b.setAttribute('aria-label', `Fila ${f + 1}, columna ${c + 1}: ${v || 'buida'}`);
             });
-        }
-
-        // ── SELECCIÓ ────────────────────────────────────────────────────────
-        function selectCell(div) {
-            // Eliminar selecció i subratllats anteriors
-            document.querySelectorAll('.cell.selected, .cell.same-num').forEach(el => {
-                el.classList.remove('selected', 'same-num');
+            [...$('numeros').children].forEach((b, k) => {
+                const queden = 9 - P.val.filter(v => v === k + 1).length;
+                b.innerHTML = `${k + 1}<small>${queden > 0 ? queden : '✓'}</small>`;
+                b.classList.toggle('fet', queden <= 0);
+                b.setAttribute('aria-label', `${k + 1}, en queden ${Math.max(0, queden)}`);
             });
+            $('numeros').classList.toggle('notes-on', modeNotes);
+            $('b-notes').classList.toggle('on', modeNotes);
+            $('b-notes').setAttribute('aria-pressed', modeNotes);
+            $('t-notes').textContent = modeNotes ? 'Notes: sí' : 'Notes';
+            $('b-pista').classList.toggle('pend', !!pista);
+            $('t-pista').textContent = pista ? "Posa'l" : 'Pista';
+            $('b-desfer').disabled = !P.hist.length || acabat;
+            $('temps').textContent = rellotge(P.segons);
+            document.querySelectorAll('[data-dif]').forEach(b => b.classList.toggle('actiu', b.dataset.dif === P.dif));
+        }
+        function diu(text, classe) { $('missatge').textContent = text || ''; $('missatge').className = classe || ''; }
 
-            selectedCell = div;
-            div.classList.add('selected');
-
-            // Subratllar celes amb el mateix número
-            const selNum = parseInt(div.textContent) || 0;
-            if (selNum > 0) {
-                document.querySelectorAll('.cell').forEach(el => {
-                    if (el !== div) {
-                        const txt = parseInt(el.textContent) || 0;
-                        if (txt === selNum && !el.classList.contains('has-notes')) {
-                            el.classList.add('same-num');
-                        }
-                    }
-                });
+        // ══ JUGADES ══════════════════════════════════════════════════════════
+        // Tota jugada passa per aquí: canvis = { casella: { val?, notes?, aj? } }
+        function juga(canvis) {
+            const abans = Object.keys(canvis).map(i => [+i, P.val[i], P.notes[i], P.aj[i]]);
+            for (const i in canvis) {
+                Object.entries(canvis[i]).forEach(([camp, v]) => { P[camp][i] = v; });
+                mals.delete(+i);
             }
+            P.hist.push(abans);
+            pista = null;
+            diu('');
         }
-
-        // ── INPUT ─────────────────────────────────────────────────────────────
-        function inputNumber(num) {
-            if (!selectedCell || jocAcabat) return;
-            const r = parseInt(selectedCell.dataset.row);
-            const c = parseInt(selectedCell.dataset.col);
-            const prevVal = parseInt(selectedCell.textContent) || 0;
-            const prevNotes = new Set(notesBoard[r][c]);
-
-            if (notesMode && num !== 'delete') {
-                // Mode notes: toggle el número (màxim 4)
-                historial.push({ row: r, col: c, prev: prevVal, prevNotes: new Set(prevNotes), isNotes: true });
-                if (notesBoard[r][c].has(num)) notesBoard[r][c].delete(num);
-                else if (notesBoard[r][c].size < 4) notesBoard[r][c].add(num);
-                soToc();
-                renderCellContent(selectedCell, r, c);
-            } else if (num === 'delete') {
-                historial.push({ row: r, col: c, prev: prevVal, prevNotes: new Set(prevNotes), isNotes: false });
-                selectedCell.textContent = '';
-                selectedCell.classList.remove('error');
-                selectedCell.style.color = '';
-                notesBoard[r][c].clear();
-                userBoard[r][c] = 0;
-                hintCells[r][c] = false;
-                soEsborra();
-                renderCellContent(selectedCell, r, c);
-            } else {
-                // Mode normal: posar número
-                historial.push({ row: r, col: c, prev: prevVal, prevNotes: new Set(prevNotes), isNotes: false });
-                notesBoard[r][c].clear();
-                selectedCell.textContent = num;
-                selectedCell.classList.remove('error', 'has-notes');
-                selectedCell.style.color = '';
-                userBoard[r][c] = num;
-                hintCells[r][c] = false;
-                soToc();
-                // Actualitzar subratllat
-                selectCell(selectedCell);
-                comprovarAutoVictoria();
-            }
-            guardarPartida();
-        }
-
-        // ── DESFER ────────────────────────────────────────────────────────────
-        function desfer() {
-            if (!historial.length || jocAcabat) return;
-            const last = historial.pop();
-            const { row, col, prev, prevNotes } = last;
-            const div = document.querySelector(`.cell[data-row="${row}"][data-col="${col}"]`);
-            if (!div) return;
-            notesBoard[row][col] = new Set(prevNotes);
-            userBoard[row][col] = prev > 0 ? prev : 0;
-            hintCells[row][col] = false;
-            div.style.color = '';
-            if (prev > 0) {
-                div.textContent = prev;
-                div.classList.remove('error', 'has-notes');
-            } else {
-                div.textContent = '';
-                div.classList.remove('error');
-            }
-            renderCellContent(div, row, col);
-            guardarPartida();
-        }
-
-        // ── NOTES ─────────────────────────────────────────────────────────────
-        function toggleNotes() {
-            notesMode = !notesMode;
-            updateNotesUI();
-        }
-
-        function updateNotesUI() {
-            const btn = document.getElementById('btn-notes');
-            btn.classList.toggle('notes-on', notesMode);
-            btn.textContent = notesMode ? '✏️ Notes ON' : '✏️ Notes';
-            document.querySelectorAll('.num-btn:not(.del)').forEach(b =>
-                b.classList.toggle('notes-mode', notesMode));
-        }
-
-        // ── PISTA ─────────────────────────────────────────────────────────────
-        function donarPista() {
-            if (pistes <= 0 || jocAcabat) return;
-            // Buscar celes buides i mostrar-ne una aleatòria
-            const buides = [];
-            document.querySelectorAll('.cell.user-input').forEach(div => {
-                const r = parseInt(div.dataset.row), c = parseInt(div.dataset.col);
-                const v = parseInt(div.textContent) || 0;
-                if (v === 0 || div.classList.contains('error')) buides.push({ div, r, c });
-            });
-            if (!buides.length) return;
-            const target = buides[Math.floor(Math.random() * buides.length)];
-            const { div, r, c } = target;
-            notesBoard[r][c].clear();
-            div.textContent = solution[r][c];
-            div.classList.remove('error', 'has-notes');
-            div.style.color = '#9333ea'; // violeta per pistes
-            userBoard[r][c] = solution[r][c];
-            hintCells[r][c] = true;
-            soToc();
-            pistes--;
-            document.getElementById('btn-pista').textContent = `💡 Pista (${pistes})`;
-            if (pistes === 0) document.getElementById('btn-pista').disabled = true;
-            selectCell(div);
-            comprovarAutoVictoria();
-            guardarPartida();
-        }
-
-        // ── TECLAT FÍSIC ───────────────────────────────────────────────────────
-        document.addEventListener('keydown', e => {
-            if (!selectedCell) return;
-            if (e.key >= '1' && e.key <= '9') inputNumber(parseInt(e.key));
-            else if (e.key === 'Backspace' || e.key === 'Delete') inputNumber('delete');
-            else if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); desfer(); }
-            else if (e.key === 'n') toggleNotes();
-            // Navegació amb tecles de fletxa
-            else if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
-                e.preventDefault();
-                const r = parseInt(selectedCell.dataset.row);
-                const c = parseInt(selectedCell.dataset.col);
-                let nr = r, nc = c;
-                if (e.key === 'ArrowUp')    nr = Math.max(0, r - 1);
-                if (e.key === 'ArrowDown')  nr = Math.min(8, r + 1);
-                if (e.key === 'ArrowLeft')  nc = Math.max(0, c - 1);
-                if (e.key === 'ArrowRight') nc = Math.min(8, c + 1);
-                const next = document.querySelector(`.cell[data-row="${nr}"][data-col="${nc}"]`);
-                if (next) selectCell(next);
-            }
-        });
-
-        // ── COMPROVAR ─────────────────────────────────────────────────────────
-        function checkSolution() {
-            if (jocAcabat) return;
-            const cells = document.querySelectorAll('.cell.user-input');
-            let errors = 0, filled = 0;
-            cells.forEach(cell => {
-                const r = parseInt(cell.dataset.row), c = parseInt(cell.dataset.col);
-                const val = parseInt(cell.textContent);
-                if (cell.textContent && !cell.classList.contains('has-notes') && val > 0) {
-                    filled++;
-                    if (val !== solution[r][c]) { cell.classList.add('error'); errors++; }
-                    else cell.classList.remove('error');
-                }
-            });
-            const msg = document.getElementById('message');
-            if (errors > 0) {
-                msg.textContent = `Tens ${errors} error${errors>1?'s':''}. Continua!`;
-                msg.style.color = '#dc2626';
-                soError();
-            } else if (filled === cells.length) {
-                victoria();
-            } else {
-                msg.textContent = 'De moment tot correcte, però no has acabat.';
-                msg.style.color = '#2563eb';
+        // Posar un número també l'esborra de les notes de la fila, la columna i el quadre
+        function jugadaNumero(i, d, aj) {
+            const canvis = { [i]: { val: d, notes: 0, aj: aj ? 1 : 0 } };
+            for (const j of VEINS[i]) if (P.notes[j] & bit(d)) canvis[j] = { notes: P.notes[j] & ~bit(d) };
+            juga(canvis);
+            const x = xocs();
+            const plenes = UNI_DE[i].filter(u => UNITATS[u].every(k => P.val[k] && !x.has(k)));
+            pinta();
+            if (x.has(i)) { soError(); diu(`Aquest ${d} ja surt a la mateixa fila, columna o quadre.`, 'err'); }
+            else if (plenes.length) {
                 soBe();
-            }
+                plenes.forEach(u => UNITATS[u].forEach(k => cels[k].classList.add('complet')));
+            } else soToc();
+            desa();
+            if (P.val.every(v => v) && !x.size) victoria();
+        }
+        function entra(d) {
+            if (acabat) return;
+            if (sel < 0) return diu('Toca primer una casella.');
+            if (P.fix[sel]) return diu('Aquest número ve donat: no es pot canviar.');
+            if (modeNotes) {
+                if (P.val[sel]) return diu('Esborra el número abans de fer-hi notes.');
+                juga({ [sel]: { notes: P.notes[sel] ^ bit(d) } });
+                soToc(); pinta(); desa();
+            } else if (P.val[sel] === d) esborra();
+            else jugadaNumero(sel, d);
+        }
+        function esborra() {
+            if (acabat || sel < 0 || P.fix[sel] || (!P.val[sel] && !P.notes[sel])) return;
+            juga({ [sel]: { val: 0, notes: 0, aj: 0 } });
+            soEsborra(); pinta(); desa();
+        }
+        function desfes() {
+            if (acabat || !P.hist.length) return;
+            const abans = P.hist.pop();
+            abans.forEach(([i, v, n, a]) => { P.val[i] = v; P.notes[i] = n; P.aj[i] = a; mals.delete(i); });
+            sel = abans[0][0];
+            pista = null;
+            diu(''); soEsborra(); pinta(); desa();
+        }
+        function canviaNotes() { modeNotes = !modeNotes; pinta(); }
+        function ompleNotes() {
+            if (acabat) return;
+            const c = candidats(P.val), canvis = {};
+            for (let i = 0; i < 81; i++) if (!P.val[i] && P.notes[i] !== c[i]) canvis[i] = { notes: c[i] };
+            if (!Object.keys(canvis).length) return diu('Les notes ja estan al dia.');
+            juga(canvis);
+            soToc(); pinta(); desa();
+            diu('Notes posades a totes les caselles buides. Ara, a descartar!');
         }
 
-        // Victòria automàtica en col·locar l'últim número correcte
-        function comprovarAutoVictoria() {
-            for (let i = 0; i < 9; i++)
-                for (let j = 0; j < 9; j++)
-                    if (board[i][j] === 0 && userBoard[i][j] !== solution[i][j]) return;
-            victoria();
+        // Primer toc: explica el raonament. Segon toc: posa el número.
+        function donaPista() {
+            if (acabat) return;
+            if (pista) { const p = pista; sel = p.i; return jugadaNumero(p.i, p.d, true); }
+            solucioAntiga();
+            const dolents = [];
+            for (let i = 0; i < 81; i++) if (P.val[i] && P.val[i] !== P.sol[i]) dolents.push(i);
+            P.ajudes++;
+            if (dolents.length) {
+                dolents.forEach(i => mals.add(i));
+                pinta(); desa(); soError();
+                return diu(dolents.length === 1 ? 'Abans de continuar: el número en vermell no hi va.' : `Abans de continuar: els ${dolents.length} números en vermell no hi van.`, 'err');
+            }
+            pista = cercaPista(P.val);
+            if (!pista) {                   // només pot passar en partides antigues
+                const i = P.val.indexOf(0);
+                pista = { i, d: P.sol[i], u: -1, passos: [] };
+            }
+            sel = -1;
+            pinta(); desa(); soToc();
+            diu(textPista(pista), 'pista');
         }
+        function comprova() {
+            if (acabat) return;
+            solucioAntiga();
+            mals = new Set();
+            for (let i = 0; i < 81; i++) if (!P.fix[i] && P.val[i] && P.val[i] !== P.sol[i]) mals.add(i);
+            pinta();
+            const queden = P.val.filter(v => !v).length;
+            if (mals.size) { diu(mals.size === 1 ? 'Hi ha 1 número que no va bé.' : `Hi ha ${mals.size} números que no van bé.`, 'err'); soError(); }
+            else { diu(`Tot correcte fins ara. Queden ${queden} caselles.`, 'be'); soBe(); }
+        }
+
+        // ══ PARTIDES ═════════════════════════════════════════════════════════
+        function demanaNova(dif) {
+            const diari = lsGet('sudoku_diari', {});
+            if (dif === 'daily' && diari.ultimaData === dataText() && !(P && P.dif === 'daily' && !acabat)) {
+                return modal(`<div class="gran">📅</div><h2>El d'avui ja el tens fet</h2><p>Ratxa: <b>${dies(diari.ratxa)}</b>. Demà n'hi haurà un de nou.</p>`,
+                    [['Torna\'l a jugar', () => confirma(dif)], ['Deixa-ho estar']]);
+            }
+            confirma(dif);
+        }
+        function confirma(dif) {
+            if (!acabat && P.hist.length) modal('<div class="gran">🤔</div><h2>Comencem un sudoku nou?</h2><p>El que tens a mitges es perdrà.</p>',
+                [['Sí, un de nou', () => nova(dif)], ['Continua aquest']]);
+            else nova(dif);
+        }
+        function nova(dif) {
+            const avui = dataText();
+            const t = dif === 'daily' ? genera('medium', mulberry32(+avui.replace(/-/g, ''))) : genera(dif, Math.random);
+            P = { dif, dia: dif === 'daily' ? avui : '', fix: t.fix, sol: t.sol, val: t.fix.slice(),
+                  notes: Array(81).fill(0), aj: Array(81).fill(0), ajudes: 0, segons: 0, hist: [] };
+            sel = -1; modeNotes = false; acabat = false; mals = new Set(); pista = null;
+            pinta(); desa();
+            const r = lsGet('sudoku_records', {})[dif];
+            diu(dif === 'daily' ? "El sudoku d'avui: el mateix per a tothom." : r ? `El teu millor temps en ${DIF_NOM[dif]}: ${tempsText(r)}` : 'Toca una casella i tria un número.');
+        }
+        const dies = n => `${n || 0} ${n === 1 ? 'dia' : 'dies'}`;
 
         function victoria() {
-            jocAcabat = true;
-            stopTimer();
-            localStorage.removeItem('sudoku_partida');
-            const msg = document.getElementById('message');
-            msg.textContent = '🎉 Felicitats! Sudoku completat!';
-            msg.style.color = '#16a34a';
-            soGuanya();
+            acabat = true;
+            sel = -1;
+            lsDel('sudoku_partida');
+            pinta(); soGuanya(); confeti();
             if (navigator.vibrate) try { navigator.vibrate([100, 60, 100, 60, 180]); } catch (e) {}
-            mostrarVictoria();
-        }
-
-        function mostrarVictoria() {
-            const anterior = records[currentDifficulty];
-            const nouRecord = !anterior || timerSeconds < anterior;
-            if (nouRecord) {
-                records[currentDifficulty] = timerSeconds;
-                localStorage.setItem('sudoku_records', JSON.stringify(records));
+            const rec = lsGet('sudoku_records', {}), fets = lsGet('sudoku_fets', {}), abans = rec[P.dif];
+            fets[P.dif] = (fets[P.dif] || 0) + 1;
+            lsSet('sudoku_fets', fets);
+            let txt = '';
+            if (P.ajudes) txt = `Amb ${P.ajudes} ${P.ajudes === 1 ? 'pista' : 'pistes'} (els rècords només compten sense pistes).`;
+            else if (!abans || P.segons < abans) {
+                rec[P.dif] = P.segons; lsSet('sudoku_records', rec);
+                txt = '🏆 <b>Nou rècord, i sense cap pista!</b>';
+            } else txt = `Sense cap pista! El teu millor temps: ${tempsText(abans)}.`;
+            if (P.dif === 'daily') {
+                const d = lsGet('sudoku_diari', {});
+                if (P.dia && d.ultimaData !== P.dia && P.dia === dataText()) {
+                    d.ratxa = d.ultimaData === dataText(1) ? (d.ratxa || 0) + 1 : 1;
+                    d.millor = Math.max(d.millor || 0, d.ratxa);
+                    d.ultimaData = P.dia;
+                    lsSet('sudoku_diari', d);
+                }
+                txt += `<br>📅 Ratxa diària: <b>${dies(d.ratxa)}</b> · Millor: ${d.millor || 0}`;
             }
-            let extra = '';
-            if (currentDifficulty === 'daily') {
-                const d = actualitzarRatxaDiaria();
-                extra = `<br>📅 Ratxa diària: <b>${d.ratxa} ${d.ratxa === 1 ? 'dia' : 'dies'}</b>` +
-                    (d.ratxa === d.millor && d.ratxa > 1 ? ' — la teva millor!' : (d.millor > d.ratxa ? ` · Millor: ${d.millor}` : ''));
-            }
-            document.getElementById('modal-temps-text').textContent =
-                `Temps: ${formatTime(timerSeconds)}`;
-            document.getElementById('modal-body').innerHTML =
-                `Dificultat: ${DIF_NOM[currentDifficulty]} · Pistes usades: ${3 - pistes}/3<br>` +
-                (nouRecord
-                    ? '🏆 <b style="color:#16a34a">Nou rècord personal!</b>'
-                    : `El teu millor temps: ${formatTime(anterior)}`) + extra;
-            document.getElementById('modal-victora').classList.add('actiu');
-            llençarConfeti();
+            const total = Object.values(fets).reduce((a, b) => a + b, 0);
+            diu('Sudoku completat!', 'be');
+            const dif = P.dif === 'daily' ? 'medium' : P.dif;
+            modal(`<div class="gran">🎉</div><h2>Sudoku completat!</h2><p><b>${DIF_NOM[P.dif]} · ${tempsText(P.segons)}</b></p><p>${txt}</p><p>Sudokus resolts: ${total}</p>`,
+                [['Un altre ' + DIF_NOM[dif].toLowerCase(), () => nova(dif)], ['Mira el tauler']]);
         }
-
-        function llençarConfeti() {
-            const cont = document.getElementById('confeti');
-            cont.innerHTML = '';
-            const cs = ['#2563eb','#16a34a','#f59e0b','#dc2626','#7c3aed'];
+        function confeti() {
+            const cs = ['#2563eb', '#16a34a', '#f59e0b', '#dc2626', '#7c3aed'];
             for (let i = 0; i < 40; i++) {
                 const p = document.createElement('div');
-                p.className = 'confeti-p';
-                p.style.left = Math.random()*100 + 'vw';
-                p.style.width = p.style.height = (6 + Math.random()*8) + 'px';
-                p.style.backgroundColor = cs[Math.floor(Math.random()*cs.length)];
-                p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-                p.style.animationDuration = (1.5 + Math.random()*2) + 's';
-                p.style.animationDelay = Math.random()*0.6 + 's';
-                cont.appendChild(p);
-                p.addEventListener('animationend', () => p.remove());
+                p.className = 'confeti';
+                const m = 6 + Math.random() * 8;
+                p.style.cssText = `left:${Math.random() * 100}vw;width:${m}px;height:${m}px;background:${cs[i % 5]};border-radius:${i % 2 ? '50%' : '2px'};animation-duration:${1.5 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s`;
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 4500);
             }
         }
 
+        // ══ FINESTRES ════════════════════════════════════════════════════════
+        function modal(html, botons) {
+            const m = $('modal');
+            m.innerHTML = html;
+            botons.forEach(([text, fn], k) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = text;
+                if (!k) b.className = 'principal';
+                b.onclick = () => { tanca(); if (fn) fn(); };
+                m.appendChild(b);
+            });
+            $('modal-fons').classList.add('obert');
+            m.querySelector('button').focus();
+        }
+        function tanca() { $('modal-fons').classList.remove('obert'); }
+        function ajuda() {
+            modal(`<h2>Com es juga</h2><ul>
+                <li>Cada fila, cada columna i cada quadre han de tenir els números de l'1 al 9, sense repetir-ne cap.</li>
+                <li>Tots els sudokus tenen <b>una sola solució</b> i surten pensant: no cal endevinar mai.</li>
+                <li>Toca qualsevol número del tauler per veure on són tots els iguals. Sota cada tecla hi ha quants en falten.</li>
+                <li><b>✏️ Notes</b>: apunta números petits. S'esborren sols quan ja no hi poden anar.</li>
+                <li><b>🪄 Omple</b>: posa totes les notes possibles de cop.</li>
+                <li><b>💡 Pista</b>: primer t'explica <b>on mirar i per què</b>. Si la tornes a tocar, posa el número.</li>
+                <li>Fàcil i Mitjà es fan mirant on cap cada número. Al Difícil també cal descartar amb les notes.</li>
+                <li><b>✅ Revisa</b>: marca en vermell els números que no van bé.</li>
+                <li>Els rècords compten només sense pistes.</li></ul>`, [['Entesos']]);
+        }
+
+        // ══ CONTROLS ═════════════════════════════════════════════════════════
+        document.querySelectorAll('[data-dif]').forEach(b => { b.onclick = () => demanaNova(b.dataset.dif); });
+        $('b-desfer').onclick = desfes;
+        $('b-esborra').onclick = esborra;
+        $('b-notes').onclick = canviaNotes;
+        $('b-omple').onclick = ompleNotes;
+        $('b-pista').onclick = donaPista;
+        $('b-comprova').onclick = comprova;
+        $('b-ajuda').onclick = ajuda;
+        $('b-so').onclick = () => { soActiu = !soActiu; try { localStorage.setItem('sudoku_so', soActiu ? 'on' : 'off'); } catch (e) {} pintaSo(); soToc(); };
+        $('modal-fons').onclick = e => { if (e.target === $('modal-fons')) tanca(); };
+        document.addEventListener('keydown', e => {
+            if ($('modal-fons').classList.contains('obert')) { if (e.key === 'Escape') tanca(); return; }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return desfes(); }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const mou = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+            if (mou) {
+                e.preventDefault();
+                sel = sel < 0 ? 40 : (Math.floor(sel / 9) + mou[0] + 9) % 9 * 9 + (sel % 9 + mou[1] + 9) % 9;
+                pinta();
+            } else if (e.key >= '1' && e.key <= '9') entra(+e.key);
+            else if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); esborra(); }
+            else if (e.key.toLowerCase() === 'n') canviaNotes();
+        });
+
+        munta();
+        pintaSo();
+        if (recupera()) { pinta(); diu('Partida recuperada: continua on eres.'); }
+        else nova('easy');
     </script>
 
 <script data-goatcounter="https://gobo26.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
