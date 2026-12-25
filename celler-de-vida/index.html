@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Celler de vida · Cançons</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b0d18">
+<meta property="og:title" content="Celler de vida · Cançons">
+<meta property="og:description" content="Per escoltar i assajar: amb veus o sense.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gobo26.github.io/gobo26/celler-de-vida/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍇</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fons:#2b0d18;--carta:#43172a;--vora:#6b2c45;--text:#fdf3ee;--suau:#dcb9c0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:var(--fons);color:var(--text);font-family:Montserrat,system-ui,sans-serif;font-weight:500}
+main{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{margin:0 4px 24px}
+h1{margin:0;font-size:2rem;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+header p{margin:8px 0 0;color:var(--suau);font-size:1rem}
+.canco{background:var(--carta);border:1px solid var(--vora);border-radius:20px;padding:20px;margin-bottom:16px}
+.gessami{--accent:#f6e3a1}.saba{--accent:#b5d987}
+h2{margin:0 0 16px;font-size:1.35rem;font-weight:800;color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent,#fff);outline-offset:3px}
+.versions{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--fons);border-radius:14px;padding:4px}
+.versions button{min-height:46px;border-radius:11px;background:none;color:var(--suau);font-weight:700;font-size:.95rem}
+.versions button[aria-pressed=true]{background:var(--accent);color:#2b0d18}
+.controls{display:flex;justify-content:center;align-items:center;gap:22px;margin:20px 0 12px}
+.salt{width:56px;height:56px;border-radius:50%;background:none;border:1px solid var(--vora);font-weight:700;font-size:.9rem}
+.play{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#2b0d18;display:grid;place-items:center}
+.play svg{width:32px;height:32px;fill:currentColor}
+.play .pausa,.sona .play .toca{display:none}.sona .play .pausa{display:block}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--accent);cursor:pointer}
+.temps{display:flex;justify-content:space-between;font-size:.85rem;color:var(--suau);font-variant-numeric:tabular-nums}
+.peu{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:.92rem}
+.peu label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.peu input{width:20px;height:20px;accent-color:var(--accent)}
+.peu a{color:var(--accent);min-height:44px;display:flex;align-items:center;text-underline-offset:4px}
+.avis{margin:8px 0 0;font-size:.92rem;color:#ffd0c2}.avis:empty{display:none}
+footer{margin:24px 4px 0;font-size:.82rem;color:var(--suau);line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Celler de vida</h1><p>Cançons per assajar · Duo Suay</p></header>
+<div id="llista"></div>
+<footer>© 2026 JRLP. Tots els drets reservats.</footer>
+</main>
+<script>
+// Per afegir una cançó: una línia més i els dos fitxers «id-veus.mp3» i «id-musica.mp3».
+const CANCONS=[
+  {id:'olor-de-gessami',titol:'Olor de gessamí',classe:'gessami',durada:220},
+  {id:'saba-nova',titol:'Saba nova',classe:'saba',durada:186}
+];
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const audios=[];
+for(const c of CANCONS){
+  const el=document.createElement('section');
+  el.className='canco '+c.classe;
+  el.innerHTML=`<h2>${c.titol}</h2>
+  <div class="versions" role="group" aria-label="Versió de ${c.titol}">
+    <button data-v="veus" aria-pressed="true">Amb veus</button><button data-v="musica" aria-pressed="false">Sense veus</button></div>
+  <div class="controls"><button class="salt" data-s="-10" aria-label="Enrere 10 segons">−10</button>
+    <button class="play" aria-label="Escolta ${c.titol}"><svg class="toca" viewBox="0 0 24 24"><path d="M7 4l14 8-14 8z"/></svg><svg class="pausa" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+    <button class="salt" data-s="10" aria-label="Endavant 10 segons">+10</button></div>
+  <input type="range" min="0" max="${c.durada}" value="0" step="1" aria-label="Punt de la cançó">
+  <div class="temps"><span class="ara">0:00</span><span>${mmss(c.durada)}</span></div>
+  <div class="peu"><label><input type="checkbox">Repeteix</label><a download>Baixa l'MP3</a></div>
+  <p class="avis" role="status"></p>`;
+  document.getElementById('llista').append(el);
+  const $=q=>el.querySelector(q),barra=$('input[type=range]'),play=$('.play'),avis=$('.avis');
+  const a=new Audio();a.preload='none';audios.push(a);
+  let versio='veus',punt=0,pendent=false,arrossega=false;
+  const pinta=()=>{if(!arrossega)barra.value=punt;$('.ara').textContent=mmss(punt)};
+  const carrega=()=>{const f=`${c.id}-${versio}.mp3`;pendent=punt>0;a.src=f;$('a').href=f};
+  const engega=()=>{avis.textContent='';a.play().catch(e=>{if(e.name!=='AbortError')avis.textContent="No s'ha pogut reproduir. Comprova la connexió i torna-ho a provar."})};
+  const ves=t=>{punt=Math.max(0,Math.min(c.durada-1,t));if(a.readyState>0)a.currentTime=punt;else pendent=true;pinta()};
+  a.onloadedmetadata=()=>{if(pendent){a.currentTime=punt;pendent=false}};
+  a.ontimeupdate=()=>{if(!pendent&&!a.seeking&&a.readyState>0){punt=a.currentTime;pinta()}};
+  a.onplay=()=>{audios.forEach(b=>b!==a&&b.pause());el.classList.add('sona');play.setAttribute('aria-label','Pausa');
+    if('mediaSession'in navigator){
+      navigator.mediaSession.metadata=new MediaMetadata({title:c.titol+(versio==='musica'?' (sense veus)':''),artist:'Duo Suay',album:'Celler de vida'});
+      const h=(n,f)=>{try{navigator.mediaSession.setActionHandler(n,f)}catch(e){}};
+      h('play',engega);h('pause',()=>a.pause());h('seekbackward',()=>ves(punt-10));h('seekforward',()=>ves(punt+10));h('seekto',d=>ves(d.seekTime));
+    }};
+  a.onpause=()=>{el.classList.remove('sona');play.setAttribute('aria-label','Escolta '+c.titol)};
+  a.onended=()=>{punt=0;a.currentTime=0;pinta()};
+  play.onclick=()=>a.paused?engega():a.pause();
+  el.querySelectorAll('.salt').forEach(b=>b.onclick=()=>ves(punt+ +b.dataset.s));
+  barra.oninput=()=>{arrossega=true;$('.ara').textContent=mmss(barra.value)};
+  barra.onchange=()=>{arrossega=false;ves(+barra.value)};
+  $('.peu input').onchange=e=>a.loop=e.target.checked;
+  el.querySelectorAll('.versions button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.v===versio)return;
+    const sonava=!a.paused;versio=b.dataset.v;
+    el.querySelectorAll('.versions button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    carrega();if(sonava)engega();else{el.classList.remove('sona')}
+  });
+  carrega();
+}
+</script>
+<script data-goatcounter="https://gobo26.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

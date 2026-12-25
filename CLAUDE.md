@@ -51,6 +51,7 @@ Quan es facin canvis significatius al projecte (nova app, canvi d'arquitectura, 
 
 | Data | Canvi |
 |------|-------|
+| 2026-12-25 | **Nova pàgina: celler-de-vida/** — reproductor per a mòbil de les cançons d'assaig (amb veus / sense veus, sense perdre el punt). `noindex` i sense enllaç des del portal. Per afegir una cançó: una línia a `CANCONS` i els fitxers `id-veus.mp3` i `id-musica.mp3` |
 | 2026-03-14 | Configuració inicial: git, SSH, GitHub Actions deploy a GitHub Pages |
 | 2026-03-16 | Nova app: Gobo26-Herbes.html — guia d'herbes mediterrànies amb oracle, saviesa de les àvies, fitxes de 25 plantes amb tradicions i rituals |
 | 2026-03-17 | Nova app: Gobo26-DOMINO.html — joc del dominó (jugador vs màquina), lògica completa, interfície Gobo26 estàndard |
